@@ -1,0 +1,217 @@
+import {
+  CourseBenefitCard,
+  CourseDetails,
+  FaqItem,
+  StatItem,
+  WhyCourseItem,
+} from '@/typescript/interface/course.interface';
+import { ReadinessOption, ServiceOption } from '@/typescript/types/common.types';
+
+export const MARQUEE_STRIP: string[] = [
+  '1000+ Satisfied Students',
+  'Lifetime Support',
+  'Money-Back Guarantee',
+  'Hands-On Training',
+  'Business Guidance',
+];
+
+export const LANDING_STATS: StatItem[] = [
+  {
+    value: '180+',
+    label: 'TOTAL VIDEOS',
+    description: 'Step-by-step instruction on various epoxy floors.',
+  },
+  {
+    value: '28,000',
+    label: 'SQ. FT. COATED',
+    description: 'Hands-on experience with real projects.',
+  },
+  {
+    value: '11',
+    label: 'SYSTEMS COVERED',
+    description: 'Understand different coating systems.',
+  },
+  {
+    value: '💬',
+    label: 'ACTIVE COMMUNITY',
+    description: 'Community support and discussions.',
+  },
+  {
+    value: '1,500',
+    label: 'PEOPLE TRAINED',
+    description: 'Learn alongside successful students.',
+  },
+  {
+    value: '2026',
+    label: 'UPDATES',
+    description: 'Regular updates with new techniques.',
+  },
+  {
+    value: '₹3,500',
+    label: 'AVG. EARNED PER JOB',
+    description: 'Unlock financial success through training.',
+  },
+  {
+    value: '40%',
+    label: 'DISCOUNT',
+    description: 'Exclusive discounts on products.',
+  },
+];
+
+export const FEATURED_COURSE_FALLBACK: CourseDetails = {
+  slug: '4-days-epoxy-masterclass',
+  name: '4 Days Epoxy Masterclass',
+  kicker: 'Most Popular',
+  subtitle: 'Professional Epoxy Application Training with Theory & Hands-on Practical.',
+  rating: '4.9',
+  duration: '4 Days',
+  mrp: 17999,
+  price: 10999,
+  preview: null,
+  highlights: [
+    'For Beginners & Applicators',
+    'This course is specially designed for beginners, applicators, contractors, and individuals looking to start their career in epoxy flooring.',
+    '3 Days Hands-On Training + 1 Days Hands-On Practice.',
+    'Limited Seat Available',
+  ],
+  included: [
+    'Tools Knowledge',
+    'Basic Surface Preparation',
+    'Single Colour Epoxy Floor',
+    'Metallic Floor Application',
+    '3D Digital Floor Application',
+    'Pearl Floor Application',
+    'Glitter Floor Application',
+    'Table / Counter Top',
+    'Practical Demonstration',
+    'Mobile Application Support',
+    'Daily Theory Session',
+    'Daily Practical Session',
+    '1 Day Dedicated Practical Training',
+    'Certificate of Completion',
+  ],
+  excluded: [],
+};
+
+export const LANDING_BENEFITS: string[] = [
+  'All materials and kits provided',
+  'Hands-on experience with expert guidance',
+  'Lifetime support for doubt clarification',
+  'Job opportunities after training',
+  'Certificate upon completion',
+  'Business setup guidance',
+  'Learning platform support',
+  'Business partner scope',
+];
+
+export const WHY_TAKE_COURSE: WhyCourseItem[] = [
+  {
+    iconClass: 'fas fa-graduation-cap',
+    title: 'Expert Training',
+    description:
+      "Learn from India's most experienced epoxy professionals with years of industry expertise",
+  },
+  {
+    iconClass: 'fas fa-hands-helping',
+    title: 'Hands-On Practice',
+    description: 'Get real-world experience with live projects and practical training sessions',
+  },
+  {
+    iconClass: 'fas fa-infinity',
+    title: 'Lifetime Support',
+    description: 'Ongoing guidance and doubt clarification even after course completion',
+  },
+  {
+    iconClass: 'fas fa-certificate',
+    title: 'Industry Certificate',
+    description: 'Receive recognized certification to boost your professional credibility',
+  },
+  {
+    iconClass: 'fas fa-briefcase',
+    title: 'Business Setup Help',
+    description: 'Get guidance on starting your own epoxy business and finding clients',
+  },
+  {
+    iconClass: 'fas fa-rupee-sign',
+    title: 'Affordable Pricing',
+    description: 'Quality training at competitive prices with all materials included',
+  },
+];
+
+export const COURSE_PAGE_BENEFITS: CourseBenefitCard[] = [
+  {
+    iconKey: 'tools',
+    title: 'Practical Skills',
+    description: 'Gain real-world epoxy expertise through focused, hands-on training.',
+  },
+  {
+    iconKey: 'layers',
+    title: 'Quality Materials',
+    description: 'Learn tools, product selection, and proper material handling.',
+  },
+  {
+    iconKey: 'briefcase',
+    title: 'Business Growth',
+    description: 'Build confidence for estimates, clients, and new opportunities.',
+  },
+  {
+    iconKey: 'shield',
+    title: 'Safe Practices',
+    description: 'Follow industry-standard preparation and safety protocols.',
+  },
+];
+
+export const OUR_SPECIALITIES: string[] = [
+  'Knowledgeable team of professionals',
+  'Complete client satisfaction',
+  'Affordable pricing with quality products',
+  'Customized solutions for every project',
+  'Pan-India services available',
+  'Low price guarantee',
+  'Transparent, ethical business policies',
+  'Wide connectivity and happy clients',
+];
+
+export const LANDING_FAQS: FaqItem[] = [
+  {
+    question: 'How is this different from in-person training?',
+    answer:
+      'Structured online modules, updated techniques, and lifetime access to training resources.',
+  },
+  {
+    question: 'Is there still demand for installers?',
+    answer:
+      'Yes. Demand keeps growing with wider adoption of modern flooring and coatings.',
+  },
+  {
+    question: 'Is it suitable for beginners?',
+    answer:
+      'Absolutely. The course starts with fundamentals and moves to advanced techniques.',
+  },
+];
+
+export const SERVICE_OPTIONS: ServiceOption[] = [
+  'Epoxy Flooring',
+  'Metallic Floor',
+  '3D Floor',
+  'Training Course',
+  'Other',
+];
+
+export const READINESS_OPTIONS: ReadinessOption[] = [
+  'Just looking',
+  'Interested',
+  'Very interested',
+  'Ready now',
+];
+
+export const FOOTER_LINKS: Array<{ label: string; href: string }> = [
+  { label: 'Students Login', href: '#' },
+  { label: 'Terms of Use', href: '/terms' },
+  { label: 'Disclaimer', href: '/terms#disclaimer' },
+  { label: 'Privacy Policy', href: '/terms#privacy' },
+  { label: 'Cookie Policy', href: '/terms#cookies' },
+  { label: 'Refund Policy', href: '/terms#refund' },
+  { label: 'Coverage', href: '#' },
+  { label: 'Careers', href: '/#contact' },
+];
