@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactNode, useEffect, useState } from 'react';
 import { academyTheme } from '@/mui-theme/theme';
 import { appEvents, EVENTS, ToastPayload } from '@/services/eventEmitter';
+import { ScrollToTopButton } from '@/ui/ScrollToTopButton';
 
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(
@@ -36,6 +37,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <ThemeProvider theme={academyTheme}>
         <CssBaseline />
         {children}
+        <ScrollToTopButton />
         <Snackbar
           open={toast.open}
           autoHideDuration={5000}
