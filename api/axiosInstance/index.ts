@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const rawApiUrl = (
-  process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5000'
+  process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000'
 ).replace(/\/+$/, '');
 
 export const API_BASE_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;

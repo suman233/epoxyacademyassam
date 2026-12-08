@@ -11,6 +11,6 @@ export const SITE_CONFIG = {
   phone: process.env.NEXT_PUBLIC_PHONE || '+00 00000 00000',
   email: process.env.NEXT_PUBLIC_EMAIL || 'you@example.com',
   address: process.env.NEXT_PUBLIC_ADDRESS || 'Your address line, City, State, PIN',
-  shopUrl: '#',
+  shopUrl: 'https://epoxymasterindia.com/products',
   recaptchaSiteKey: process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '',
 } as const;

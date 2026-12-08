@@ -11,12 +11,10 @@ import { StatsSection } from '@/components/HomeOther/StatsSection';
 import { WhyCourseSection } from '@/components/HomeOther/WhyCourseSection';
 import { SiteFooter } from '@/layout/Footer/SiteFooter';
 import { SiteHeader } from '@/layout/Header/SiteHeader';
-import { LoaderOverlay } from '@/ui/LoaderOverlay';
 
 export default function HomePage() {
   return (
     <div className="landing-shell">
-      <LoaderOverlay />
       <SiteHeader variant="landing" />
 
       <main>

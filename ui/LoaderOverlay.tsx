@@ -1,15 +1,53 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import loaderAnimation from '@/json/assets/epoxy-master-loader.json';
+
+const LOADER_DURATION_MS = 3000;
+const FADE_DURATION_MS = 400;
 
 export function LoaderOverlay() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(true);
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    const fadeTimer = setTimeout(() => setFading(true), 120);
-    const removeTimer = setTimeout(() => setVisible(false), 420);
+    if (!visible) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [visible]);
+
+  useEffect(() => {
+    let cancelled = false;
+    let animationInstance: { destroy: () => void } | null = null;
+
+    import('lottie-web')
+      .then((lottie) => {
+        if (cancelled || !containerRef.current) return;
+        animationInstance = lottie.default.loadAnimation({
+          container: containerRef.current,
+          renderer: 'svg',
+          loop: true,
+          autoplay: true,
+          animationData: loaderAnimation,
+        });
+      })
+      .catch(() => {
+        // Keep loader fallback intact if Lottie initialization fails
+      });
+
+    const fadeTimer = setTimeout(() => setFading(true), LOADER_DURATION_MS);
+    const removeTimer = setTimeout(
+      () => setVisible(false),
+      LOADER_DURATION_MS + FADE_DURATION_MS,
+    );
+
+    return () => {
+      cancelled = true;
+      animationInstance?.destroy();
       clearTimeout(fadeTimer);
       clearTimeout(removeTimer);
     };
@@ -19,33 +57,42 @@ export function LoaderOverlay() {
 
   return (
     <div
+      role="status"
+      aria-label="Loading Epoxy Master Academy Assam"
       style={{
         position: 'fixed',
         inset: 0,
-        background: '#faf7f0',
+        background:
+          'radial-gradient(circle at 50% 45%, rgba(255, 194, 14, 0.14), transparent 55%), linear-gradient(180deg, #121418 0%, #1c1f24 100%)',
         display: 'flex',
+        flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 1200,
+        zIndex: 2000,
         opacity: fading ? 0 : 1,
-        transition: 'opacity .3s ease',
+        transition: `opacity ${FADE_DURATION_MS}ms ease`,
         pointerEvents: fading ? 'none' : 'auto',
       }}
     >
-      <div style={{ textAlign: 'center' }}>
-        <div
-          style={{
-            width: 48,
-            height: 48,
-            border: '4px solid #e9e1cf',
-            borderTopColor: '#b8860b',
-            borderRadius: '50%',
-            animation: 'spin 1s linear infinite',
-            margin: '0 auto',
-          }}
-        />
-        <p style={{ marginTop: 16, color: '#6b6358' }}>Loading…</p>
-      </div>
+      <div
+        ref={containerRef}
+        style={{
+          width: 'min(560px, 92vw)',
+          aspectRatio: '2 / 1',
+        }}
+      />
+      <p
+        style={{
+          marginTop: 8,
+          color: 'rgba(247, 248, 250, 0.72)',
+          fontSize: '0.9rem',
+          letterSpacing: '0.18em',
+          textTransform: 'uppercase',
+          fontWeight: 600,
+        }}
+      >
+        Epoxy Master Academy Assam
+      </p>
     </div>
   );
 }

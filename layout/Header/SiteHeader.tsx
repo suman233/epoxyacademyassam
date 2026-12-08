@@ -27,9 +27,28 @@ export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
               <p>{SITE_CONFIG.courseTagline}</p>
             </div>
           </Link>
-          <Link href={ROUTES.HOME} className="cd-back">
-            <i className="fas fa-arrow-left" aria-hidden="true" /> Back to Home
-          </Link>
+          <div className="cd-actions">
+            <div className="lang-tooltip">
+              <button type="button" className="btn-icon" aria-label="Change Language">
+                <svg
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </button>
+              <span className="tooltip-text">English</span>
+            </div>
+            <Link href={ROUTES.HOME} className="cd-back">
+              <i className="fas fa-arrow-left" aria-hidden="true" /> Back to Home
+            </Link>
+          </div>
         </div>
       </header>
     );

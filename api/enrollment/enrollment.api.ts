@@ -13,9 +13,6 @@ export async function submitEnrollmentForm(
   const { data } = await axiosInstance.post<ApiEnvelope<SubmitEnrollmentResponse>>(
     ENDPOINTS.ENROLLMENTS,
     formData,
-    {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    },
   );
   return data.data;
 }

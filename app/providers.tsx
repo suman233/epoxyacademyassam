@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactNode, useEffect, useState } from 'react';
 import { academyTheme } from '@/mui-theme/theme';
 import { appEvents, EVENTS, ToastPayload } from '@/services/eventEmitter';
+import { LoaderOverlay } from '@/ui/LoaderOverlay';
 import { ScrollToTopButton } from '@/ui/ScrollToTopButton';
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -36,6 +37,7 @@ export function Providers({ children }: { children: ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider theme={academyTheme}>
         <CssBaseline />
+        <LoaderOverlay />
         {children}
         <ScrollToTopButton />
         <Snackbar
