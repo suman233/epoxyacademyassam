@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import loaderAnimation from '@/json/assets/epoxy-master-loader.json';
+import loaderAnimation from '@/json/assets/epoxy-master-loader-full.json';
 
 const LOADER_DURATION_MS = 3000;
 const FADE_DURATION_MS = 400;
@@ -58,7 +58,7 @@ export function LoaderOverlay() {
   return (
     <div
       role="status"
-      aria-label="Loading Epoxy Master Academy Assam"
+      aria-label="Loading Epoxy Master Academy"
       style={{
         position: 'fixed',
         inset: 0,
@@ -77,8 +77,8 @@ export function LoaderOverlay() {
       <div
         ref={containerRef}
         style={{
-          width: 'min(560px, 92vw)',
-          aspectRatio: '2 / 1',
+          width: 'min(680px, 92vw)',
+          aspectRatio: '3 / 1',
         }}
       />
       <p
@@ -91,7 +91,7 @@ export function LoaderOverlay() {
           fontWeight: 600,
         }}
       >
-        Epoxy Master Academy Assam
+        Epoxy Master Academy
       </p>
     </div>
   );

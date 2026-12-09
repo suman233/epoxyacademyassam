@@ -3,15 +3,12 @@
 import Link from 'next/link';
 import { SITE_CONFIG } from '@/config/site.config';
 import { ROUTES } from '@/lib/routes';
-import { useModalStore } from '@/zustand/useModalStore';
 
 interface SiteHeaderProps {
   variant?: 'landing' | 'subpage';
 }
 
 export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
-  const openModal = useModalStore((s) => s.openModal);
-
   if (variant === 'subpage') {
     return (
       <header className="cd-header">
@@ -28,7 +25,7 @@ export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
             </div>
           </Link>
           <div className="cd-actions">
-            <div className="lang-tooltip">
+            {/* <div className="lang-tooltip">
               <button type="button" className="btn-icon" aria-label="Change Language">
                 <svg
                   width="20"
@@ -44,7 +41,7 @@ export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
                 </svg>
               </button>
               <span className="tooltip-text">English</span>
-            </div>
+            </div> */}
             <Link href={ROUTES.HOME} className="cd-back">
               <i className="fas fa-arrow-left" aria-hidden="true" /> Back to Home
             </Link>
@@ -71,15 +68,15 @@ export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
 
         <div className="nav-actions-wrapper">
           <div className="nav-group">
-            <a href={ROUTES.CONTACT} className="btn btn-outline">
+            {/* <a href={ROUTES.CONTACT} className="btn btn-outline">
               Careers
-            </a>
-            <button type="button" className="btn btn-dark" onClick={() => openModal()}>
+            </a> */}
+            <a href="#courses" className="btn btn-dark">
               JOIN EPOXY MASTER
-            </button>
+            </a>
           </div>
 
-          <div className="lang-tooltip">
+          {/* <div className="lang-tooltip">
             <button type="button" className="btn-icon" aria-label="Change Language">
               <svg
                 width="20"
@@ -95,7 +92,7 @@ export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
               </svg>
             </button>
             <span className="tooltip-text">English</span>
-          </div>
+          </div> */}
         </div>
       </div>
     </header>

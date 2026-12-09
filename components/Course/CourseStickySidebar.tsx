@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import { ROUTES } from '@/lib/routes';
+// import Link from 'next/link';
+// import { ROUTES } from '@/lib/routes';
 import { formatInrWithSlash } from '@/lib/validation';
 import { CourseDetails } from '@/typescript/interface/course.interface';
 
@@ -38,9 +38,9 @@ export function CourseStickySidebar({ course }: { course: CourseDetails }) {
       <p className="cd-seats">
         <i className="fas fa-fire" aria-hidden="true" /> Limited Seats Available
       </p>
-      <Link href={ROUTES.ENROLL} className="cd-btn">
+      {/* <Link href={ROUTES.ENROLL} className="cd-btn">
         Enroll Now <i className="fas fa-arrow-right" aria-hidden="true" />
-      </Link>
+      </Link> */}
     </aside>
   );
 }

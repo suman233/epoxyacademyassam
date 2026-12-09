@@ -1,10 +1,10 @@
 'use client';
 
 import { SITE_CONFIG } from '@/config/site.config';
-import { useModalStore } from '@/zustand/useModalStore';
+// import { useModalStore } from '@/zustand/useModalStore';
 
 export function ContactSection() {
-  const openModal = useModalStore((s) => s.openModal);
+  // const openModal = useModalStore((s) => s.openModal);
   const cleanPhone = SITE_CONFIG.phone.replace(/\s+/g, '');
 
   return (
@@ -29,9 +29,9 @@ export function ContactSection() {
               >
                 Chat on WhatsApp
               </a>
-              <button type="button" className="btn btn-yellow" onClick={() => openModal()}>
+              {/* <button type="button" className="btn btn-yellow" onClick={() => openModal()}>
                 Request a Callback
-              </button>
+              </button> */}
             </div>
           </div>
 

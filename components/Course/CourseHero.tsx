@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import { ROUTES } from '@/lib/routes';
+// import Link from 'next/link';
+// import { ROUTES } from '@/lib/routes';
 import { formatInrWithSlash } from '@/lib/validation';
 import { CourseDetails } from '@/typescript/interface/course.interface';
 
@@ -52,9 +52,9 @@ export function CourseHero({ course }: { course: CourseDetails }) {
             <div className="cd-limited">
               <i className="far fa-hourglass-half" aria-hidden="true" /> Limited-time offer
             </div>
-            <Link href={ROUTES.ENROLL} className="cd-btn">
+            {/* <Link href={ROUTES.ENROLL} className="cd-btn">
               Enroll Now <i className="fas fa-arrow-right" aria-hidden="true" />
-            </Link>
+            </Link> */}
           </aside>
         </div>
       </div>

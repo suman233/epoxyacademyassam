@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useFeaturedCourseQuery } from '@/api/course/course.hooks';
 import { FEATURED_COURSE_FALLBACK } from '@/json/academyData';
-import { buildEnrollUrl, ROUTES } from '@/lib/routes';
+import { /* buildEnrollUrl, */ ROUTES } from '@/lib/routes';
 import { formatInrWithSlash } from '@/lib/validation';
 
 export function FeaturedCourseSection() {
@@ -12,11 +12,11 @@ export function FeaturedCourseSection() {
 
   const visibleTopics = course.included.slice(0, 8);
   const extraCount = Math.max(0, course.included.length - visibleTopics.length);
-  const enrollUrl = buildEnrollUrl({
+  /* const enrollUrl = buildEnrollUrl({
     course: course.name,
     fee: course.price,
     duration: course.duration,
-  });
+  }); */
 
   return (
     <div className="featured-course-card">
@@ -64,9 +64,6 @@ export function FeaturedCourseSection() {
       <div className="fc-footer">
         <Link href={ROUTES.COURSE} className="btn fc-btn-view">
           View Course →
-        </Link>
-        <Link href={enrollUrl} className="btn fc-btn-enroll">
-          Enroll Now
         </Link>
       </div>
     </div>

@@ -1,6 +1,6 @@
-import Link from 'next/link';
+// import Link from 'next/link';
 import { COURSE_PAGE_BENEFITS } from '@/json/academyData';
-import { buildEnrollUrl, ROUTES } from '@/lib/routes';
+// import { buildEnrollUrl, ROUTES } from '@/lib/routes';
 import { CourseDetails } from '@/typescript/interface/course.interface';
 
 const ICON_CLASS_MAP = {
@@ -11,11 +11,11 @@ const ICON_CLASS_MAP = {
 } as const;
 
 export function CourseBenefitsAndCta({ course }: { course: CourseDetails }) {
-  const enrollUrl = buildEnrollUrl({
+  /* const enrollUrl = buildEnrollUrl({
     course: course.name,
     fee: course.price,
     duration: course.duration,
-  });
+  }); */
 
   return (
     <>
@@ -33,9 +33,9 @@ export function CourseBenefitsAndCta({ course }: { course: CourseDetails }) {
                 <i className="fas fa-certificate" aria-hidden="true" /> Certificate
               </span>
             </div>
-            <Link href={ROUTES.ENROLL} className="cd-showcase-cta">
+            {/* <Link href={ROUTES.ENROLL} className="cd-showcase-cta">
               Enroll Now <i className="fas fa-arrow-right" aria-hidden="true" />
-            </Link>
+            </Link> */}
           </div>
           <div className="cd-showcase-media">
             <div className="cd-preview-frame">
@@ -55,7 +55,7 @@ export function CourseBenefitsAndCta({ course }: { course: CourseDetails }) {
         <h3>Built for Real-World Results</h3>
         <div className="cd-benefits-grid">
           {COURSE_PAGE_BENEFITS.map((benefit) => (
-            <article key={benefit.title} className="cd-benefit">
+            <article key={benefit.title} className="cd-benefit">  
               <div className="ic">
                 <i className={ICON_CLASS_MAP[benefit.iconKey]} aria-hidden="true" />
               </div>
@@ -69,9 +69,9 @@ export function CourseBenefitsAndCta({ course }: { course: CourseDetails }) {
       <section className="cd-final">
         <h3>Ready to Transform Your Career?</h3>
         <p>Join a trusted epoxy training academy and turn craft into a thriving business.</p>
-        <Link href={enrollUrl} className="cd-btn">
+        {/* <Link href={enrollUrl} className="cd-btn">
           Get Started Now <i className="fas fa-arrow-right" aria-hidden="true" />
-        </Link>
+        </Link> */}
       </section>
     </>
   );

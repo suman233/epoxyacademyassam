@@ -3,10 +3,10 @@
 import { SITE_CONFIG } from '@/config/site.config';
 import { MARQUEE_STRIP } from '@/json/academyData';
 import assets from '@/json/assets';
-import { useModalStore } from '@/zustand/useModalStore';
+// import { useModalStore } from '@/zustand/useModalStore';
 
 export function HeroSection() {
-  const openModal = useModalStore((s) => s.openModal);
+  // const openModal = useModalStore((s) => s.openModal);
 
   return (
     <section className="hero">
@@ -25,9 +25,9 @@ export function HeroSection() {
           >
             Chat with us
           </a>
-          <button type="button" className="btn btn-yellow" onClick={() => openModal()}>
+          {/* <button type="button" className="btn btn-yellow" onClick={() => window.open(`https://epoxymasteracademy.com/service-request`, "_blank")}>
             Request Service
-          </button>
+          </button> */}
         </div>
       </div>
 
