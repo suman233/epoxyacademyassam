@@ -191,11 +191,9 @@ export const LANDING_FAQS: FaqItem[] = [
 ];
 
 export const SERVICE_OPTIONS: ServiceOption[] = [
-  'Epoxy Flooring',
-  'Metallic Floor',
-  '3D Floor',
-  'Training Course',
-  'Other',
+  'Training',
+  'Dealership / Franchise',
+  'Service'
 ];
 
 export const READINESS_OPTIONS: ReadinessOption[] = [
@@ -218,12 +216,12 @@ export const STUDENT_SUCCESS_VIDEOS: string[] = [
 ];
 
 export const FOOTER_LINKS: Array<{ label: string; href: string }> = [
-  { label: 'Students Login', href: '#' },
-  { label: 'Terms of Use', href: '/terms' },
-  { label: 'Disclaimer', href: '/terms#disclaimer' },
-  { label: 'Privacy Policy', href: '/terms#privacy' },
-  { label: 'Cookie Policy', href: '/terms#cookies' },
-  { label: 'Refund Policy', href: '/terms#refund' },
-  { label: 'Coverage', href: '#' },
-  { label: 'Careers', href: '/#contact' },
+  { label: 'Students Login', href: 'https://epoxymasteracademy.com/student/login' },
+  { label: 'Terms of Use', href: 'https://epoxymasteracademy.com/form/terms' },
+  { label: 'Disclaimer', href: 'https://epoxymasteracademy.com/form/terms' },
+  { label: 'Privacy Policy', href: 'https://epoxymasteracademy.com/privacy-policy' },
+  { label: 'Cookie Policy', href: 'https://epoxymasteracademy.com/form/terms' },
+  { label: 'Refund Policy', href: 'https://epoxymasteracademy.com/form/terms' },
+  { label: 'Coverage', href: 'https://epoxymasteracademy.com/coverage' },
+  { label: 'Careers', href: 'https://epoxymasteracademy.com/career' },
 ];

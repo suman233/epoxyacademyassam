@@ -1,9 +1,7 @@
 export type ServiceOption =
-  | 'Epoxy Flooring'
-  | 'Metallic Floor'
-  | '3D Floor'
-  | 'Training Course'
-  | 'Other';
+  | 'Training'
+  | 'Service'
+  | 'Dealership / Franchise';
 
 export type ReadinessOption =
   | 'Just looking'
