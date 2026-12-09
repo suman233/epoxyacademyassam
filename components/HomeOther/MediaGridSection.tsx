@@ -12,6 +12,23 @@ interface MediaGridSectionProps {
   type: 'video' | 'image';
 }
 
+function resolveVideoEmbed(item: string): { src: string; isReel: boolean } {
+  const trimmed = item.trim();
+  if (trimmed.includes('facebook.com/')) {
+    return {
+      src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(trimmed)}&show_text=false`,
+      isReel: true,
+    };
+  }
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return { src: trimmed, isReel: false };
+  }
+  return {
+    src: `https://www.youtube.com/embed/${trimmed}`,
+    isReel: false,
+  };
+}
+
 export function MediaGridSection({
   id,
   eyebrow,
@@ -77,25 +94,35 @@ export function MediaGridSection({
 
         <div className="pro-video-grid" ref={gridRef}>
           {items.length > 0
-            ? items.map((item, idx) => (
-                <div key={`${item}-${idx}`} className="video-card">
-                  {type === 'video' ? (
-                    <iframe
-                      src={`https://www.youtube.com/embed/${item}`}
-                      allowFullScreen
-                      loading="lazy"
-                      title={`${heading} ${idx + 1}`}
-                    />
-                  ) : (
+            ? items.map((item, idx) => {
+                if (type === 'video') {
+                  const { src, isReel } = resolveVideoEmbed(item);
+                  return (
+                    <div
+                      key={`${item}-${idx}`}
+                      className={`video-card ${isReel ? 'video-card--reel' : ''}`}
+                    >
+                      <iframe
+                        src={src}
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                        allowFullScreen
+                        loading="lazy"
+                        title={`${heading} ${idx + 1}`}
+                      />
+                    </div>
+                  );
+                }
+
+                return (
+                  <div key={`${item}-${idx}`} className="video-card video-card--image">
                     <img
                       src={item}
-                      alt="Workshop photo"
+                      alt={`${heading} ${idx + 1}`}
                       loading="lazy"
-                      style={{ objectFit: 'cover', width: '100%', height: '100%' }}
                     />
-                  )}
-                </div>
-              ))
+                  </div>
+                );
+              })
             : Array.from({ length: count }).map((_, idx) => (
                 <div key={idx} className="video-card">
                   <div className="video-placeholder">

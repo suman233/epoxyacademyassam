@@ -205,6 +205,18 @@ export const READINESS_OPTIONS: ReadinessOption[] = [
   'Ready now',
 ];
 
+export const WORKSHOP_GALLERY_IMAGES: string[] = [
+  '/images/workshop1.jpeg',
+  '/images/workshop2.jpeg',
+  '/images/workshop3.jpeg',
+];
+
+export const STUDENT_SUCCESS_VIDEOS: string[] = [
+  'https://www.facebook.com/reel/1399872178952598',
+  'https://www.facebook.com/reel/4496568173949188',
+  'https://www.facebook.com/reel/2039936840730762',
+];
+
 export const FOOTER_LINKS: Array<{ label: string; href: string }> = [
   { label: 'Students Login', href: '#' },
   { label: 'Terms of Use', href: '/terms' },

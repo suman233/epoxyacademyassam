@@ -3169,6 +3169,27 @@ h3.sec {
     aspect-ratio: 16 / 9;
     border: none;
   }
+
+  &.video-card--reel {
+    aspect-ratio: 9 / 16;
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 9 / 16;
+    }
+  }
+
+  &.video-card--image {
+    aspect-ratio: 16 / 9;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
 }
 
 .video-placeholder {

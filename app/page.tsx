@@ -11,6 +11,7 @@ import { StatsSection } from '@/components/HomeOther/StatsSection';
 import { WhyCourseSection } from '@/components/HomeOther/WhyCourseSection';
 import { SiteFooter } from '@/layout/Footer/SiteFooter';
 import { SiteHeader } from '@/layout/Header/SiteHeader';
+import { STUDENT_SUCCESS_VIDEOS, WORKSHOP_GALLERY_IMAGES } from '@/json/academyData';
 
 export default function HomePage() {
   return (
@@ -39,7 +40,8 @@ export default function HomePage() {
             <MediaGridSection
               heading="Workshop Gallery"
               placeholderLabel="Photo"
-              count={4}
+              count={3}
+              items={WORKSHOP_GALLERY_IMAGES}
               type="image"
             />
 
@@ -50,6 +52,7 @@ export default function HomePage() {
               heading="Student Success Stories"
               placeholderLabel="Testimonial video"
               count={3}
+              items={STUDENT_SUCCESS_VIDEOS}
               type="video"
             />
 
