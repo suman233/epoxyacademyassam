@@ -9,8 +9,9 @@ import { ReadinessOption, ServiceOption } from '@/typescript/types/common.types'
 
 export const MARQUEE_STRIP: string[] = [
   '1000+ Satisfied Students',
+  '99% Students Success',
   'Lifetime Support',
-  'Money-Back Guarantee',
+  '100% Money-Back Guarantee',
   'Hands-On Training',
   'Business Guidance',
 ];
