@@ -1,46 +1,52 @@
-// import Link from 'next/link';
-// import { ROUTES } from '@/lib/routes';
+'use client';
+
+import { useTranslation } from 'react-i18next';
+import { FEATURED_COURSE_FALLBACK } from '@/json/academyData';
 import { formatInrWithSlash } from '@/lib/validation';
 import { CourseDetails } from '@/typescript/interface/course.interface';
 
 export function CourseStickySidebar({ course }: { course: CourseDetails }) {
+  const { t } = useTranslation();
+  const isDefaultCourse = course.slug === FEATURED_COURSE_FALLBACK.slug;
+  const displayName = isDefaultCourse ? t('featuredCourse.title') : course.name;
+  const displayDuration = isDefaultCourse
+    ? t('featuredCourse.durationValue')
+    : course.duration;
+
   return (
     <aside className="cd-sticky">
-      <div className="eyebrow">Course Details</div>
-      <div className="name">{course.name}</div>
+      <div className="eyebrow">{t('coursePage.sidebarEyebrow')}</div>
+      <div className="name">{displayName}</div>
       <div className="price">
         <span className="now">{formatInrWithSlash(course.price)}</span>
         {course.mrp > course.price && <span className="was">{formatInrWithSlash(course.mrp)}</span>}
-        <span className="gst">+ GST</span>
+        <span className="gst">{t('featuredCourse.gst')}</span>
       </div>
       <div className="cd-sticky-rows">
-        {course.duration && (
+        {displayDuration && (
           <div className="cd-sticky-row">
             <span>
-              <i className="far fa-clock" aria-hidden="true" /> Duration
+              <i className="far fa-clock" aria-hidden="true" /> {t('coursePage.duration')}
             </span>
-            <strong>{course.duration}</strong>
+            <strong>{displayDuration}</strong>
           </div>
         )}
         <div className="cd-sticky-row">
           <span>
-            <i className="fas fa-certificate" aria-hidden="true" /> Certificate
+            <i className="fas fa-certificate" aria-hidden="true" /> {t('coursePage.certificate')}
           </span>
-          <strong>Included</strong>
+          <strong>{t('coursePage.includedStatus')}</strong>
         </div>
         <div className="cd-sticky-row">
           <span>
-            <i className="fas fa-screwdriver-wrench" aria-hidden="true" /> Format
+            <i className="fas fa-screwdriver-wrench" aria-hidden="true" /> {t('coursePage.format')}
           </span>
-          <strong>Hands-on</strong>
+          <strong>{t('coursePage.handsOn')}</strong>
         </div>
       </div>
       <p className="cd-seats">
-        <i className="fas fa-fire" aria-hidden="true" /> Limited Seats Available
+        <i className="fas fa-fire" aria-hidden="true" /> {t('coursePage.limitedSeats')}
       </p>
-      {/* <Link href={ROUTES.ENROLL} className="cd-btn">
-        Enroll Now <i className="fas fa-arrow-right" aria-hidden="true" />
-      </Link> */}
     </aside>
   );
 }

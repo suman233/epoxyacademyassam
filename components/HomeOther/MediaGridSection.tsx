@@ -1,15 +1,22 @@
 'use client';
 
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { toYoutubeEmbedUrl } from '@/lib/validation';
 
 interface MediaGridSectionProps {
   id?: string;
   eyebrow?: string;
+  eyebrowKey?: string;
   heading: string;
+  headingKey?: string;
+  subtitle?: string;
+  subtitleKey?: string;
   placeholderLabel: string;
   count: number;
   items?: string[];
   type: 'video' | 'image';
+  variant?: 'default' | 'master';
 }
 
 function resolveVideoEmbed(item: string): { src: string; isReel: boolean } {
@@ -21,7 +28,10 @@ function resolveVideoEmbed(item: string): { src: string; isReel: boolean } {
     };
   }
   if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
-    return { src: trimmed, isReel: false };
+    return {
+      src: toYoutubeEmbedUrl(trimmed) || trimmed,
+      isReel: false,
+    };
   }
   return {
     src: `https://www.youtube.com/embed/${trimmed}`,
@@ -32,13 +42,22 @@ function resolveVideoEmbed(item: string): { src: string; isReel: boolean } {
 export function MediaGridSection({
   id,
   eyebrow,
+  eyebrowKey,
   heading,
+  headingKey,
+  subtitle,
+  subtitleKey,
   placeholderLabel,
   count,
   items = [],
   type,
+  variant = 'default',
 }: MediaGridSectionProps) {
+  const { t } = useTranslation();
   const gridRef = useRef<HTMLDivElement | null>(null);
+  const resolvedEyebrow = eyebrowKey ? t(eyebrowKey) : eyebrow;
+  const resolvedHeading = headingKey ? t(headingKey) : heading;
+  const resolvedSubtitle = subtitleKey ? t(subtitleKey) : subtitle;
 
   const scrollByCard = (direction: -1 | 1) => {
     const grid = gridRef.current;
@@ -58,19 +77,71 @@ export function MediaGridSection({
     }
   };
 
+  if (variant === 'master') {
+    return (
+      <div className="why-videos">
+        <div className="master-head">
+          {resolvedEyebrow && (
+            <span className="master-eyebrow">
+              <i className="fas fa-microphone-lines" aria-hidden="true" /> {resolvedEyebrow}
+            </span>
+          )}
+          <h4>{resolvedHeading}</h4>
+          {resolvedSubtitle && <p>{resolvedSubtitle}</p>}
+        </div>
+
+        <div className="pro-video-wrapper" id={id}>
+          <button
+            type="button"
+            className="video-arrow left"
+            aria-label="Previous"
+            onClick={() => scrollByCard(-1)}
+          >
+            &#10094;
+          </button>
+          <button
+            type="button"
+            className="video-arrow right"
+            aria-label="Next"
+            onClick={() => scrollByCard(1)}
+          >
+            &#10095;
+          </button>
+
+          <div className="video-grid" ref={gridRef}>
+            {items.map((item, idx) => {
+              const { src } = resolveVideoEmbed(item);
+              return (
+                <div key={`${item}-${idx}`} className="video-card">
+                  <iframe
+                    src={src}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                    title={`${resolvedHeading} ${idx + 1}`}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="pro-video-section" style={{ marginTop: 56 }}>
       <div className="center">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        {resolvedEyebrow && <p className="eyebrow">{resolvedEyebrow}</p>}
         <h3
-          className={eyebrow ? undefined : 'sec'}
+          className={resolvedEyebrow ? undefined : 'sec'}
           style={{
-            fontSize: eyebrow ? '1.8rem' : undefined,
+            fontSize: resolvedEyebrow ? '1.8rem' : undefined,
             marginBottom: 32,
             color: 'var(--text)',
           }}
         >
-          {heading}
+          {resolvedHeading}
         </h3>
       </div>
 
@@ -107,7 +178,7 @@ export function MediaGridSection({
                         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                         allowFullScreen
                         loading="lazy"
-                        title={`${heading} ${idx + 1}`}
+                        title={`${resolvedHeading} ${idx + 1}`}
                       />
                     </div>
                   );
@@ -117,7 +188,7 @@ export function MediaGridSection({
                   <div key={`${item}-${idx}`} className="video-card video-card--image">
                     <img
                       src={item}
-                      alt={`${heading} ${idx + 1}`}
+                      alt={`${resolvedHeading} ${idx + 1}`}
                       loading="lazy"
                     />
                   </div>

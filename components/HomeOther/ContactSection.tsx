@@ -1,10 +1,10 @@
 'use client';
 
+import { useTranslation } from 'react-i18next';
 import { SITE_CONFIG } from '@/config/site.config';
-// import { useModalStore } from '@/zustand/useModalStore';
 
 export function ContactSection() {
-  // const openModal = useModalStore((s) => s.openModal);
+  const { t } = useTranslation();
   const cleanPhone = SITE_CONFIG.phone.replace(/\s+/g, '');
 
   return (
@@ -13,13 +13,12 @@ export function ContactSection() {
         <div className="contact-shell">
           <div className="contact-content">
             <p className="eyebrow" style={{ color: 'var(--accent)' }}>
-              GET IN TOUCH
+              {t('contact.eyebrow')}
             </p>
-            <h3 style={{ fontSize: '2rem', marginBottom: 16, color: '#fff' }}>Let’s Talk Epoxy</h3>
-            <p style={{ opacity: 0.85, marginBottom: 24 }}>
-              Questions about a course, materials, or a project on site? Reach out any way you
-              like.
-            </p>
+            <h3 style={{ fontSize: '2rem', marginBottom: 16, color: '#fff' }}>
+              {t('contact.heading')}
+            </h3>
+            <p style={{ opacity: 0.85, marginBottom: 24 }}>{t('contact.description')}</p>
             <div className="hero-btns contact-btns">
               <a
                 className="btn btn-wa"
@@ -27,7 +26,7 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <i className="fab fa-whatsapp" aria-hidden="true" /> Chat on WhatsApp
+                <i className="fab fa-whatsapp" aria-hidden="true" /> {t('contact.chatOnWhatsapp')}
               </a>
               <a
                 className="btn btn-yellow"
@@ -35,11 +34,9 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <i className="fas fa-clipboard-list" aria-hidden="true" /> Request a Service Callback
+                <i className="fas fa-clipboard-list" aria-hidden="true" />{' '}
+                {t('contact.requestCallback')}
               </a>
-              {/* <button type="button" className="btn btn-yellow" onClick={() => openModal()}>
-                Request a Callback
-              </button> */}
             </div>
           </div>
 
@@ -50,15 +47,15 @@ export function ContactSection() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <small>Visit us</small>
+              <small>{t('contact.visitUs')}</small>
               {SITE_CONFIG.address}
             </a>
             <a className="contact-card" href={`tel:${cleanPhone}`}>
-              <small>Call us</small>
+              <small>{t('contact.callUs')}</small>
               {SITE_CONFIG.phone}
             </a>
             <a className="contact-card" href={`mailto:${SITE_CONFIG.email}`}>
-              <small>Email us</small>
+              <small>{t('contact.emailUs')}</small>
               {SITE_CONFIG.email}
             </a>
           </div>

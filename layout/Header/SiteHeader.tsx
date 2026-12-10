@@ -1,14 +1,18 @@
 'use client';
 
 import Link from 'next/link';
+import { useTranslation } from 'react-i18next';
 import { SITE_CONFIG } from '@/config/site.config';
 import { ROUTES } from '@/lib/routes';
+import { LanguageSwitcher } from '@/ui/LanguageSwitcher';
 
 interface SiteHeaderProps {
   variant?: 'landing' | 'subpage';
 }
 
 export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
+  const { t } = useTranslation();
+
   if (variant === 'subpage') {
     return (
       <header className="cd-header">
@@ -21,29 +25,13 @@ export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
             />
             <div>
               <h1>{SITE_CONFIG.name}</h1>
-              <p>{SITE_CONFIG.courseTagline}</p>
+              <p>{t('site.courseTagline')}</p>
             </div>
           </Link>
           <div className="cd-actions">
-            {/* <div className="lang-tooltip">
-              <button type="button" className="btn-icon" aria-label="Change Language">
-                <svg
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <line x1="2" y1="12" x2="22" y2="12" />
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg>
-              </button>
-              <span className="tooltip-text">English</span>
-            </div> */}
+            <LanguageSwitcher />
             <Link href={ROUTES.HOME} className="cd-back">
-              <i className="fas fa-arrow-left" aria-hidden="true" /> Back to Home
+              <i className="fas fa-arrow-left" aria-hidden="true" /> {t('header.backToHome')}
             </Link>
           </div>
         </div>
@@ -62,7 +50,7 @@ export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
           />
           <div className="logo-text">
             <span className="title">{SITE_CONFIG.name}</span>
-            <span className="subtitle">{SITE_CONFIG.tagline}</span>
+            <span className="subtitle">{t('site.tagline')}</span>
           </div>
         </Link>
 
@@ -72,27 +60,10 @@ export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
               Careers
             </a> */}
             <a href="#courses" className="btn btn-dark">
-              JOIN EPOXY MASTER
+              {t('header.joinCta')}
             </a>
           </div>
-
-          {/* <div className="lang-tooltip">
-            <button type="button" className="btn-icon" aria-label="Change Language">
-              <svg
-                width="20"
-                height="20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <line x1="2" y1="12" x2="22" y2="12" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>
-            </button>
-            <span className="tooltip-text">English</span>
-          </div> */}
+          <LanguageSwitcher />
         </div>
       </div>
     </header>

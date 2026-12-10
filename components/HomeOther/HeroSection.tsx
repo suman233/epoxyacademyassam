@@ -1,12 +1,16 @@
 'use client';
 
+import { useTranslation } from 'react-i18next';
 import { SITE_CONFIG } from '@/config/site.config';
 import { MARQUEE_STRIP } from '@/json/academyData';
 import assets from '@/json/assets';
-// import { useModalStore } from '@/zustand/useModalStore';
 
 export function HeroSection() {
-  // const openModal = useModalStore((s) => s.openModal);
+  const { t } = useTranslation();
+  const translatedMarquee = t('hero.marquee', { returnObjects: true });
+  const marqueeItems = Array.isArray(translatedMarquee)
+    ? (translatedMarquee as string[])
+    : MARQUEE_STRIP;
 
   return (
     <section className="hero">
@@ -23,7 +27,7 @@ export function HeroSection() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Chat with us
+            {t('hero.chatWithUs')}
           </a>
           {/* <button type="button" className="btn btn-yellow" onClick={() => window.open(`https://epoxymasteracademy.com/service-request`, "_blank")}>
             Request Service
@@ -34,7 +38,7 @@ export function HeroSection() {
       <div className="strip">
         <div>
           {[0, 1].map((dup) =>
-            MARQUEE_STRIP.map((label) => <span key={`${dup}-${label}`}>{label}</span>),
+            marqueeItems.map((label) => <span key={`${dup}-${label}`}>{label}</span>),
           )}
         </div>
       </div>

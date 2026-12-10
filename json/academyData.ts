@@ -19,42 +19,42 @@ export const LANDING_STATS: StatItem[] = [
   {
     value: '180+',
     label: 'TOTAL VIDEOS',
-    description: 'Step-by-step instruction on various epoxy floors.',
+    description: 'In-depth, step-by-step instructions on various epoxy floors.',
   },
   {
-    value: '28,000',
+    value: '28,597',
     label: 'SQ. FT. COATED',
-    description: 'Hands-on experience with real projects.',
+    description: 'Get hands-on experience with real-world coating projects.',
   },
   {
     value: '11',
     label: 'SYSTEMS COVERED',
-    description: 'Understand different coating systems.',
+    description: 'Gain understanding of different coating systems.',
   },
   {
-    value: '💬',
+    value: 'comments',
     label: 'ACTIVE COMMUNITY',
-    description: 'Community support and discussions.',
+    description: 'Get access to community support and discussions.',
   },
   {
-    value: '1,500',
+    value: '1,523',
     label: 'PEOPLE TRAINED',
-    description: 'Learn alongside successful students.',
+    description: 'Learn alongside thousands of successful students.',
   },
   {
     value: '2026',
     label: 'UPDATES',
-    description: 'Regular updates with new techniques.',
+    description: 'Regular updates with the latest coating techniques.',
   },
   {
-    value: '₹3,500',
+    value: '₹3,578',
     label: 'AVG. EARNED PER JOB',
     description: 'Unlock financial success through training.',
   },
   {
     value: '40%',
     label: 'DISCOUNT',
-    description: 'Exclusive discounts on products.',
+    description: 'Exclusive discounts on Epoxy products.',
   },
 ];
 
@@ -213,6 +213,13 @@ export const STUDENT_SUCCESS_VIDEOS: string[] = [
   'https://www.facebook.com/reel/1399872178952598',
   'https://www.facebook.com/reel/4496568173949188',
   'https://www.facebook.com/reel/2039936840730762',
+];
+
+export const MASTER_TRAINER_VIDEOS: string[] = [
+  'https://youtu.be/0G2zo8o17rs?si=QpGyFClW-wIdcV7w',
+  'https://youtu.be/ezRFIZ4bKGA?si=kGLtL7wT8Kb3_JDF',
+  'https://youtu.be/jqEUH2EzRyQ?si=xfWzw8AXLhV4uw0c',
+  'https://www.youtube.com/watch?v=lAU89cTB3N0'
 ];
 
 export const FOOTER_LINKS: Array<{ label: string; href: string }> = [

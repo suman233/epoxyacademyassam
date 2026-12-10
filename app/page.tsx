@@ -9,9 +9,14 @@ import { ShopBannerSection } from '@/components/HomeOther/ShopBannerSection';
 import { SpecialitiesSection } from '@/components/HomeOther/SpecialitiesSection';
 import { StatsSection } from '@/components/HomeOther/StatsSection';
 import { WhyCourseSection } from '@/components/HomeOther/WhyCourseSection';
+import {
+  MASTER_TRAINER_VIDEOS,
+  STUDENT_SUCCESS_VIDEOS,
+  WORKSHOP_GALLERY_IMAGES,
+} from '@/json/academyData';
 import { SiteFooter } from '@/layout/Footer/SiteFooter';
 import { SiteHeader } from '@/layout/Header/SiteHeader';
-import { STUDENT_SUCCESS_VIDEOS, WORKSHOP_GALLERY_IMAGES } from '@/json/academyData';
+import { TranslatedText } from '@/ui/TranslatedText';
 
 export default function HomePage() {
   return (
@@ -24,21 +29,30 @@ export default function HomePage() {
 
         <section id="courses">
           <div className="wrap">
-            <h3 className="sec">Our Course</h3>
+            <h3 className="sec">
+              <TranslatedText i18nKey="landing.ourCourse" />
+            </h3>
             <FeaturedCourseSection />
             <BenefitsSection />
             <WhyCourseSection />
 
             <MediaGridSection
+              variant="master"
               eyebrow="WORDS FROM THE EXPERT"
+              eyebrowKey="landing.masterEyebrow"
               heading="Listen from our Master"
+              headingKey="landing.masterHeading"
+              subtitle="Real insights and guidance straight from India's leading epoxy craftsman."
+              subtitleKey="landing.masterSubtitle"
               placeholderLabel="Video"
-              count={3}
+              count={MASTER_TRAINER_VIDEOS.length}
+              items={MASTER_TRAINER_VIDEOS}
               type="video"
             />
 
             <MediaGridSection
               heading="Workshop Gallery"
+              headingKey="landing.workshopHeading"
               placeholderLabel="Photo"
               count={3}
               items={WORKSHOP_GALLERY_IMAGES}
@@ -50,6 +64,7 @@ export default function HomePage() {
             <MediaGridSection
               id="success-slider"
               heading="Student Success Stories"
+              headingKey="landing.successHeading"
               placeholderLabel="Testimonial video"
               count={3}
               items={STUDENT_SUCCESS_VIDEOS}

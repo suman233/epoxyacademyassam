@@ -1,18 +1,23 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { LANDING_FAQS } from '@/json/academyData';
+import { FaqItem } from '@/typescript/interface/course.interface';
 
 export function FaqSection() {
+  const { t } = useTranslation();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const rawFaqs = t('faq.items', { returnObjects: true });
+  const faqs = Array.isArray(rawFaqs) ? (rawFaqs as FaqItem[]) : LANDING_FAQS;
 
   return (
     <div className="faq-wrapper">
-      <div className="workshop-benefits" style={{ maxWidth: 900, margin: '56px auto' }}>
-        <h3>FREQUENTLY ASKED QUESTIONS</h3>
+      <div className="workshop-benefits">
+        <h3>{t('faq.heading')}</h3>
 
         <div className="pro-faq-list">
-          {LANDING_FAQS.map((faq, idx) => {
+          {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div key={faq.question} className={`pro-faq-item${isOpen ? ' open' : ''}`}>

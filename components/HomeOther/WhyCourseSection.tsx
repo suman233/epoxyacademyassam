@@ -1,10 +1,17 @@
 'use client';
 
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { WHY_TAKE_COURSE } from '@/json/academyData';
 
 export function WhyCourseSection() {
+  const { t } = useTranslation();
   const gridRef = useRef<HTMLDivElement | null>(null);
+
+  const rawItems = t('whyCourse.items', { returnObjects: true });
+  const translatedItems = Array.isArray(rawItems)
+    ? (rawItems as Array<{ title: string; description: string }>)
+    : [];
 
   const scrollByCard = (direction: -1 | 1) => {
     const grid = gridRef.current;
@@ -26,7 +33,7 @@ export function WhyCourseSection() {
 
   return (
     <div className="why-choose-us">
-      <h3>Why Take Our Course?</h3>
+      <h3>{t('whyCourse.heading')}</h3>
 
       <div className="why-slider">
         <button
@@ -48,13 +55,16 @@ export function WhyCourseSection() {
         </button>
 
         <div className="why-grid" ref={gridRef}>
-          {WHY_TAKE_COURSE.map((item) => (
-            <div key={item.title} className="why-card">
-              <i className={item.iconClass} aria-hidden="true" />
-              <h4>{item.title}</h4>
-              <p>{item.description}</p>
-            </div>
-          ))}
+          {WHY_TAKE_COURSE.map((item, idx) => {
+            const localized = translatedItems[idx];
+            return (
+              <div key={item.title} className="why-card">
+                <i className={item.iconClass} aria-hidden="true" />
+                <h4>{localized?.title || item.title}</h4>
+                <p>{localized?.description || item.description}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

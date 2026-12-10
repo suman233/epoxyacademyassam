@@ -1,5 +1,19 @@
+'use client';
+
 import Link from 'next/link';
+import { useTranslation } from 'react-i18next';
 import { FOOTER_LINKS } from '@/json/academyData';
+
+const FOOTER_LINK_KEYS: Record<string, string> = {
+  'Students Login': 'footer.links.studentsLogin',
+  'Terms of Use': 'footer.links.termsOfUse',
+  Disclaimer: 'footer.links.disclaimer',
+  'Privacy Policy': 'footer.links.privacyPolicy',
+  'Cookie Policy': 'footer.links.cookiePolicy',
+  'Refund Policy': 'footer.links.refundPolicy',
+  Coverage: 'footer.links.coverage',
+  Careers: 'footer.links.careers',
+};
 
 const SOCIAL_LINKS = [
   {
@@ -35,19 +49,24 @@ const SOCIAL_LINKS = [
 ] as const;
 
 export function SiteFooter() {
+  const { t } = useTranslation();
+
   return (
     <footer className="site-footer footer-new">
       <div className="footer-container">
         <div className="footer-links">
-          {FOOTER_LINKS.map((item) => (
-            <Link key={item.label} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
+          {FOOTER_LINKS.map((item) => {
+            const key = FOOTER_LINK_KEYS[item.label];
+            return (
+              <Link key={item.label} href={item.href}>
+                {key ? t(key) : item.label}
+              </Link>
+            );
+          })}
         </div>
 
         <div className="footer-social" aria-label="Follow Epoxy Master on social media">
-          <span className="footer-social-title">Follow us</span>
+          <span className="footer-social-title">{t('footer.followUs')}</span>
           <div className="footer-social-icons">
             {SOCIAL_LINKS.map((item) => (
               <a
@@ -66,36 +85,22 @@ export function SiteFooter() {
         </div>
 
         <p className="footer-helpline">
-          For any inquiry, Helpline No: <a href="tel:+916292023336">6292023336</a>
+          {t('footer.helplineLabel')} <a href="tel:+916292023336">6292023336</a>
         </p>
 
-        <p className="copyright">Copyright 2026 Epoxy Products LLC</p>
+        <p className="copyright">{t('footer.copyright')}</p>
 
-        <p className="trademark">
-          Epoxy Master® is a registered trademark of Epoxy Products LLC.
-        </p>
+        <p className="trademark">{t('footer.trademark')}</p>
 
-        <h4 className="footer-disclaimer-title">DISCLAIMER</h4>
+        <h4 className="footer-disclaimer-title">{t('footer.disclaimerTitle')}</h4>
 
-        <p className="footer-small">*After Initial Payment. Terms Apply.</p>
+        <p className="footer-small">{t('footer.disclaimerNote')}</p>
 
-        <p className="footer-desc">
-          Any results or sales figures stated on this page and in the training are the personal
-          results of the individuals referenced. Please understand our results are not typical, we
-          are not implying you will achieve similar results, or even create any earnings for
-          yourself. We are using these references for example purposes only. Your results will
-          vary and depend on many deciding factors, such as (but not limited to), your
-          background, experience, and commitment. All business entails risk as well as huge effort
-          and action. If you&rsquo;re not willing to accept that, please DO NOT SIGN UP FOR THIS
-          TRAINING.
-        </p>
+        <p className="footer-desc">{t('footer.disclaimerBody')}</p>
 
         <p className="footer-credit">
-          &copy; 2024 Epoxy Master. All rights reserved. | Developed by{' '}
-          <a
-            href="#"
-            className="developer-link"
-          >
+          {t('footer.rightsPrefix')}{' '}
+          <a href="#" className="developer-link">
             <span className="dev-epoxy">Epoxy</span>{' '}
             <span className="dev-master">Master Team</span>
           </a>

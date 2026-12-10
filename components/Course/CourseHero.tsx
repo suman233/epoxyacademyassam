@@ -1,24 +1,35 @@
-// import Link from 'next/link';
-// import { ROUTES } from '@/lib/routes';
+'use client';
+
+import { useTranslation } from 'react-i18next';
+import { FEATURED_COURSE_FALLBACK } from '@/json/academyData';
 import { formatInrWithSlash } from '@/lib/validation';
 import { CourseDetails } from '@/typescript/interface/course.interface';
 
 export function CourseHero({ course }: { course: CourseDetails }) {
+  const { t } = useTranslation();
+  const isDefaultCourse = course.slug === FEATURED_COURSE_FALLBACK.slug;
   const discount =
     course.mrp > 0 ? Math.round((1 - course.price / course.mrp) * 100) : 0;
+
+  const displayName = isDefaultCourse ? t('featuredCourse.title') : course.name;
+  const displaySubtitle = isDefaultCourse ? t('featuredCourse.subtitle') : course.subtitle;
+  const displayKicker = isDefaultCourse ? t('featuredCourse.badge') : course.kicker;
+  const displayDuration = isDefaultCourse
+    ? t('featuredCourse.durationValue')
+    : course.duration;
 
   return (
     <section className="cd-hero">
       <div className="container">
         <div className="cd-hero-grid">
           <div>
-            {course.kicker && (
+            {displayKicker && (
               <span className="cd-kicker">
-                <i className="fas fa-certificate" aria-hidden="true" /> {course.kicker}
+                <i className="fas fa-certificate" aria-hidden="true" /> {displayKicker}
               </span>
             )}
-            <h2 className="cd-title">{course.name}</h2>
-            <p className="cd-subtitle">{course.subtitle}</p>
+            <h2 className="cd-title">{displayName}</h2>
+            <p className="cd-subtitle">{displaySubtitle}</p>
             <div className="cd-hero-meta">
               <span className="cd-rating" aria-label="Course rating">
                 <span className="stars">
@@ -28,33 +39,32 @@ export function CourseHero({ course }: { course: CourseDetails }) {
                 </span>
                 <b>{course.rating}</b>
               </span>
-              {course.duration && (
+              {displayDuration && (
                 <span className="cd-hero-chip">
-                  <i className="far fa-clock" aria-hidden="true" /> {course.duration}
+                  <i className="far fa-clock" aria-hidden="true" /> {displayDuration}
                 </span>
               )}
               <span className="cd-hero-chip">
-                <i className="fas fa-graduation-cap" aria-hidden="true" /> Certificate on completion
+                <i className="fas fa-graduation-cap" aria-hidden="true" />{' '}
+                {t('coursePage.certificateCompletion')}
               </span>
             </div>
           </div>
 
           <aside className="cd-price-card" aria-label="Course offer">
-            <div className="label">Enrollment Fee</div>
+            <div className="label">{t('coursePage.enrollmentFee')}</div>
             {course.mrp > course.price && <div className="mrp">{formatInrWithSlash(course.mrp)}</div>}
             <div className="price">{formatInrWithSlash(course.price)}</div>
-            <div className="gst">+ GST</div>
+            <div className="gst">{t('featuredCourse.gst')}</div>
             {discount > 0 && (
               <div className="cd-off-tag">
-                <i className="fas fa-tags" aria-hidden="true" /> {discount}% OFF
+                <i className="fas fa-tags" aria-hidden="true" /> {discount}% {t('coursePage.off')}
               </div>
             )}
             <div className="cd-limited">
-              <i className="far fa-hourglass-half" aria-hidden="true" /> Limited-time offer
+              <i className="far fa-hourglass-half" aria-hidden="true" />{' '}
+              {t('coursePage.limitedOffer')}
             </div>
-            {/* <Link href={ROUTES.ENROLL} className="cd-btn">
-              Enroll Now <i className="fas fa-arrow-right" aria-hidden="true" />
-            </Link> */}
           </aside>
         </div>
       </div>

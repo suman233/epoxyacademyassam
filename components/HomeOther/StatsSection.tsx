@@ -1,11 +1,17 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { LANDING_STATS } from '@/json/academyData';
+import { StatItem } from '@/typescript/interface/course.interface';
 
 export function StatsSection() {
+  const { t } = useTranslation();
   const gridRef = useRef<HTMLDivElement | null>(null);
   const pausedUntilRef = useRef<number>(0);
+
+  const rawStats = t('stats.items', { returnObjects: true });
+  const stats = Array.isArray(rawStats) ? (rawStats as StatItem[]) : LANDING_STATS;
 
   const scrollByCard = (direction: -1 | 1) => {
     const grid = gridRef.current;
@@ -50,8 +56,8 @@ export function StatsSection() {
       <div className="wrap">
         <div className="dark-stats-shell">
           <div className="stats-header">
-            <p className="eyebrow">INTRODUCING</p>
-            <h2 style={{ fontSize: '2.6rem' }}>EPOXY MASTER</h2>
+            <p className="eyebrow">{t('stats.eyebrow')}</p>
+            <h2 style={{ fontSize: '2.6rem' }}>{t('stats.title')}</h2>
             <p
               style={{
                 maxWidth: 620,
@@ -59,8 +65,7 @@ export function StatsSection() {
                 color: 'rgba(255,255,255,0.75)',
               }}
             >
-              A complete step-by-step training course for building a profitable coatings business
-              from the ground up.
+              {t('stats.subtitle')}
             </p>
           </div>
 
@@ -83,9 +88,15 @@ export function StatsSection() {
             </button>
 
             <div className="stats-grid" ref={gridRef}>
-              {LANDING_STATS.map((stat) => (
+              {stats.map((stat) => (
                 <div key={stat.label} className="card stat stat-card">
-                  <h3>{stat.value}</h3>
+                  <h3>
+                    {stat.value === 'comments' || stat.value === '💬' ? (
+                      <i className="fas fa-comments" aria-hidden="true" />
+                    ) : (
+                      stat.value
+                    )}
+                  </h3>
                   <h4>{stat.label}</h4>
                   <p>{stat.description}</p>
                 </div>

@@ -1,3 +1,7 @@
+'use client';
+
+import { useTranslation } from 'react-i18next';
+
 export function CourseTopics({
   included,
   excluded,
@@ -5,24 +9,30 @@ export function CourseTopics({
   included: string[];
   excluded: string[];
 }) {
+  const { t } = useTranslation();
+  const rawTopics = t('featuredCourse.topics', { returnObjects: true });
+  const localizedIncluded =
+    excluded.length === 0 && Array.isArray(rawTopics) ? (rawTopics as string[]) : included;
+
   return (
     <section className="cd-card" aria-label="Course topics">
       <div className="cd-section-head">
         <span className="ic">
           <i className="fas fa-list-check" aria-hidden="true" />
         </span>
-        <h3>What You Get</h3>
+        <h3>{t('coursePage.whatYouGet')}</h3>
       </div>
 
-      {included.length > 0 || excluded.length > 0 ? (
+      {localizedIncluded.length > 0 || excluded.length > 0 ? (
         excluded.length > 0 ? (
           <div className="cd-topics">
             <div className="cd-topic-col">
               <h4>
-                Included <span className="tag in">In course</span>
+                {t('coursePage.included')}{' '}
+                <span className="tag in">{t('coursePage.inCourseTag')}</span>
               </h4>
               <ul className="cd-topic-list">
-                {included.map((topic) => (
+                {localizedIncluded.map((topic) => (
                   <li key={topic}>
                     <i className="fas fa-check yes" aria-hidden="true" />
                     <span>{topic}</span>
@@ -32,7 +42,8 @@ export function CourseTopics({
             </div>
             <div className="cd-topic-col">
               <h4>
-                Not included <span className="tag out">Excluded</span>
+                {t('coursePage.notIncluded')}{' '}
+                <span className="tag out">{t('coursePage.excludedTag')}</span>
               </h4>
               <ul className="cd-topic-list">
                 {excluded.map((topic) => (
@@ -47,10 +58,11 @@ export function CourseTopics({
         ) : (
           <div className="cd-topic-col cd-topic-col--full">
             <h4>
-              Included <span className="tag in">In course</span>
+              {t('coursePage.included')}{' '}
+              <span className="tag in">{t('coursePage.inCourseTag')}</span>
             </h4>
             <ul className="cd-topic-list cd-topic-list--cols">
-              {included.map((topic) => (
+              {localizedIncluded.map((topic) => (
                 <li key={topic}>
                   <i className="fas fa-check yes" aria-hidden="true" />
                   <span>{topic}</span>
@@ -60,7 +72,7 @@ export function CourseTopics({
           </div>
         )
       ) : (
-        <p className="cd-empty">Course topics will be shared soon.</p>
+        <p className="cd-empty">{t('coursePage.emptyTopics')}</p>
       )}
     </section>
   );
