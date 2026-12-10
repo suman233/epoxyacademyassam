@@ -20,14 +20,22 @@ export function ContactSection() {
               Questions about a course, materials, or a project on site? Reach out any way you
               like.
             </p>
-            <div className="hero-btns">
+            <div className="hero-btns contact-btns">
               <a
                 className="btn btn-wa"
                 href={SITE_CONFIG.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Chat on WhatsApp
+                <i className="fab fa-whatsapp" aria-hidden="true" /> Chat on WhatsApp
+              </a>
+              <a
+                className="btn btn-yellow"
+                href={SITE_CONFIG.serviceCallbackUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="fas fa-clipboard-list" aria-hidden="true" /> Request a Service Callback
               </a>
               {/* <button type="button" className="btn btn-yellow" onClick={() => openModal()}>
                 Request a Callback

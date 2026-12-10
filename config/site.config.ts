@@ -12,5 +12,6 @@ export const SITE_CONFIG = {
   email: process.env.NEXT_PUBLIC_EMAIL || 'epoxymasterkolkata@gmail.com',
   address: process.env.NEXT_PUBLIC_ADDRESS || 'Rajarhat, Newtown, Action Area III, Kolkata, West Bengal 700135',
   shopUrl: 'https://epoxymasterindia.com/products',
+  serviceCallbackUrl: 'https://epoxymasteracademy.com/service-request',
   recaptchaSiteKey: process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '',
 } as const;
