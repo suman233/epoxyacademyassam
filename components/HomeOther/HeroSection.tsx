@@ -36,10 +36,16 @@ export function HeroSection() {
       </div>
 
       <div className="strip">
-        <div>
-          {[0, 1].map((dup) =>
-            marqueeItems.map((label) => <span key={`${dup}-${label}`}>{label}</span>),
-          )}
+        <div className="strip-track">
+          {[0, 1].map((groupIdx) => (
+            <div key={groupIdx} className="strip-group" aria-hidden={groupIdx === 1}>
+              {[0, 1].map((dupIdx) =>
+                marqueeItems.map((label) => (
+                  <span key={`${groupIdx}-${dupIdx}-${label}`}>{label}</span>
+                )),
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </section>
