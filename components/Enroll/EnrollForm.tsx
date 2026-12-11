@@ -4,13 +4,13 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { ChangeEvent, useEffect, useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { useEnrollOptionsQuery } from '@/api/course/course.hooks';
-import { useSubmitEnrollmentMutation } from '@/api/enrollment/enrollment.hooks';
+import { useEnrollOptionsQuery } from '@/services/api/course/course.hooks';
+import { useSubmitEnrollmentMutation } from '@/services/api/enrollment/enrollment.hooks';
 import {
   EnrollmentFormInput,
   EnrollmentFormValues,
   enrollmentSchema,
-} from '@/api/enrollment/enrollment.schema';
+} from '@/services/api/enrollment/enrollment.schema';
 import { useToast } from '@/hooks/useToast';
 import { FEATURED_COURSE_FALLBACK } from '@/json/academyData';
 import { ROUTES } from '@/lib/routes';

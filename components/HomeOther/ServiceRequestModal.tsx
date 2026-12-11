@@ -3,8 +3,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useCreateLeadMutation } from '@/api/lead/lead.hooks';
-import { ServiceRequestFormValues, serviceRequestSchema } from '@/api/lead/lead.schema';
+import { useCreateLeadMutation } from '@/services/api/lead/lead.hooks';
+import { ServiceRequestFormValues, serviceRequestSchema } from '@/services/api/lead/lead.schema';
 import { useToast } from '@/hooks/useToast';
 import { READINESS_OPTIONS, SERVICE_OPTIONS } from '@/json/academyData';
 import { sanitizeDigits } from '@/lib/validation';

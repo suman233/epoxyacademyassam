@@ -1,5 +1,5 @@
-import { axiosInstance } from '@/api/axiosInstance';
-import { ENDPOINTS } from '@/api/endpoints';
+import { axiosInstance } from '@/services/api/axiosInstance';
+import { ENDPOINTS } from '@/services/api/endpoints';
 import { CreateLeadPayload, CreateLeadResponse } from '@/typescript/interface/lead.interface';
 import { ApiEnvelope } from '@/typescript/types/common.types';
 

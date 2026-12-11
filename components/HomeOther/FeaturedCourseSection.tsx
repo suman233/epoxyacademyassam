@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-import { useFeaturedCourseQuery } from '@/api/course/course.hooks';
+import { useFeaturedCourseQuery } from '@/services/api/course/course.hooks';
 import { FEATURED_COURSE_FALLBACK } from '@/json/academyData';
 import { ROUTES } from '@/lib/routes';
 import { formatInrWithSlash } from '@/lib/validation';

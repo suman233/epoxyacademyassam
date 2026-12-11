@@ -1,6 +1,6 @@
 'use client';
 
-import { useFeaturedCourseQuery } from '@/api/course/course.hooks';
+import { useFeaturedCourseQuery } from '@/services/api/course/course.hooks';
 import { CourseBenefitsAndCta } from '@/components/Course/CourseBenefitsAndCta';
 import { CourseHero } from '@/components/Course/CourseHero';
 import { CourseHighlights } from '@/components/Course/CourseHighlights';

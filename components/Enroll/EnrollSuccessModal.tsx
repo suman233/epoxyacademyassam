@@ -1,6 +1,6 @@
 'use client';
 
-import { useInitiatePaymentMutation } from '@/api/enrollment/enrollment.hooks';
+import { useInitiatePaymentMutation } from '@/services/api/enrollment/enrollment.hooks';
 import { useToast } from '@/hooks/useToast';
 import { formatInr } from '@/lib/validation';
 import { SubmitEnrollmentResponse } from '@/typescript/interface/enrollment.interface';

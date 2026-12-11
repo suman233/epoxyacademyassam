@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useBranchesQuery } from '@/api/branches/branch.hooks';
+import { useBranchesQuery } from '@/services/api/branches/branch.hooks';
 import { BRANCHES_FALLBACK } from '@/json/academyData';
 import { BranchItem } from '@/typescript/interface/branch.interface';
 
