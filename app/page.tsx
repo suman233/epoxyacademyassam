@@ -8,6 +8,7 @@ import { MediaGridSection } from '@/components/HomeOther/MediaGridSection';
 import { ShopBannerSection } from '@/components/HomeOther/ShopBannerSection';
 import { SpecialitiesSection } from '@/components/HomeOther/SpecialitiesSection';
 import { StatsSection } from '@/components/HomeOther/StatsSection';
+import { TraditionSection } from '@/components/HomeOther/TraditionSection';
 import { WhyCourseSection } from '@/components/HomeOther/WhyCourseSection';
 import {
   MASTER_TRAINER_VIDEOS,
@@ -57,6 +58,12 @@ export default function HomePage() {
               count={3}
               items={WORKSHOP_GALLERY_IMAGES}
               type="image"
+            />
+
+            <TraditionSection
+              heading="Tradition Gallery"
+              placeholderLabel="Photo"
+              count={3}
             />
 
             <SpecialitiesSection />
