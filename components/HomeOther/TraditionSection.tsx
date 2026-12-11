@@ -8,7 +8,7 @@ import assets from '@/json/assets';
 const TRADITION_IMAGES: string[] = [
     assets.traditionImg1,
     assets.traditionImg2,
-    assets.traditionImg3,
+    assets.traditionImg4,
 ];
 
 interface TraditionSectionProps {

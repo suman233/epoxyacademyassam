@@ -18,17 +18,17 @@ export const MARQUEE_STRIP: string[] = [
 
 export const LANDING_STATS: StatItem[] = [
   {
-    value: '180+',
+    value: '250+',
     label: 'TOTAL VIDEOS',
     description: 'In-depth, step-by-step instructions on various epoxy floors.',
   },
   {
-    value: '28,597',
+    value: '3000+',
     label: 'SQ. FT. COATED',
     description: 'Get hands-on experience with real-world coating projects.',
   },
   {
-    value: '11',
+    value: '15+',
     label: 'SYSTEMS COVERED',
     description: 'Gain understanding of different coating systems.',
   },
@@ -38,7 +38,7 @@ export const LANDING_STATS: StatItem[] = [
     description: 'Get access to community support and discussions.',
   },
   {
-    value: '1,523',
+    value: '3,547+',
     label: 'PEOPLE TRAINED',
     description: 'Learn alongside thousands of successful students.',
   },
@@ -53,26 +53,26 @@ export const LANDING_STATS: StatItem[] = [
     description: 'Unlock financial success through training.',
   },
   {
-    value: '40%',
+    value: 'Up to 40%',
     label: 'DISCOUNT',
     description: 'Exclusive discounts on Epoxy products.',
   },
 ];
 
 export const FEATURED_COURSE_FALLBACK: CourseDetails = {
-  slug: '4-days-epoxy-masterclass',
-  name: '4 Days Epoxy Masterclass',
+  slug: '5-days-epoxy-masterclass',
+  name: '5 Days Epoxy Masterclass',
   kicker: 'Most Popular',
   subtitle: 'Professional Epoxy Application Training with Theory & Hands-on Practical.',
   rating: '4.9',
-  duration: '4 Days',
+  duration: '5 Days',
   mrp: 17999,
   price: 10999,
   preview: null,
   highlights: [
     'For Beginners & Applicators',
     'This course is specially designed for beginners, applicators, contractors, and individuals looking to start their career in epoxy flooring.',
-    '3 Days Hands-On Training + 1 Days Hands-On Practice.',
+    '4 Days Hands-On Training + 1 Days Hands-On Practice.',
     'Limited Seat Available',
   ],
   included: [

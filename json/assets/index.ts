@@ -7,5 +7,6 @@ export default {
   footerAbove: '/images/footer_above.jpg',
   traditionImg1: '/images/tradition1.jpeg',
   traditionImg2: '/images/tradition2.jpeg',
-  traditionImg3: '/images/tradition3.jpg'
+  traditionImg3: '/images/tradition3.jpg',
+  traditionImg4: '/images/tradition4.jpeg'
 };
