@@ -1,4 +1,7 @@
 import {
+  BranchItem,
+} from '@/typescript/interface/branch.interface';
+import {
   CourseBenefitCard,
   CourseDetails,
   FaqItem,
@@ -6,6 +9,19 @@ import {
   WhyCourseItem,
 } from '@/typescript/interface/course.interface';
 import { ReadinessOption, ServiceOption } from '@/typescript/types/common.types';
+
+export const BRANCHES_FALLBACK: BranchItem[] = [
+  {
+    id: 3,
+    name: 'Kolkata',
+    websiteUrl: 'https://epoxymasteracademy.com',
+  },
+  {
+    id: 1,
+    name: 'Assam',
+    websiteUrl: 'https://epoxyacademymaster-assam.vercel.app/',
+  },
+];
 
 export const MARQUEE_STRIP: string[] = [
   '1000+ Satisfied Students',

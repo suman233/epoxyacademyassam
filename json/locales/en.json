@@ -8,7 +8,8 @@
   "header": {
     "joinCta": "JOIN EPOXY MASTER",
     "backToHome": "Back to Home",
-    "languageLabel": "Language"
+    "languageLabel": "Language",
+    "branchLabel": "Select Branch"
   },
   "hero": {
     "chatWithUs": "Chat with us",
@@ -78,10 +79,10 @@
   },
   "featuredCourse": {
     "badge": "MOST POPULAR",
-    "title": "4 Days Epoxy Masterclass",
+    "title": "5 Days Epoxy Masterclass",
     "subtitle": "Professional Epoxy Application Training with Theory & Hands-on Practical.",
     "durationLabel": "Duration:",
-    "durationValue": "4 Days",
+    "durationValue": "5 Days",
     "gst": "+ GST",
     "planHighlights": "Plan Highlights",
     "topicsTitle": "Topics:",
@@ -90,7 +91,7 @@
     "highlights": [
       "For Beginners & Applicators",
       "This course is specially designed for beginners, applicators, contractors, and individuals looking to start their career in epoxy flooring.",
-      "3 Days Hands-On Training + 1 Days Hands-On Practice.",
+      "4 Days Hands-On Training + 1 Days Hands-On Practice.",
       "Limited Seat Available"
     ],
     "topics": [

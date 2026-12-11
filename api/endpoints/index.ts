@@ -7,4 +7,5 @@ export const ENDPOINTS = {
   COURSE_BY_SLUG: (slug: string) => `/courses/${slug}`,
   ENROLLMENTS: '/enrollments',
   INITIATE_PAYMENT: '/payments/initiate',
+  BRANCHES: '/branches',
 } as const;

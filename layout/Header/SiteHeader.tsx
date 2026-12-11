@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { SITE_CONFIG } from '@/config/site.config';
 import { ROUTES } from '@/lib/routes';
+import { BranchSwitcher } from '@/ui/BranchSwitcher';
 import { LanguageSwitcher } from '@/ui/LanguageSwitcher';
 
 interface SiteHeaderProps {
@@ -59,11 +60,12 @@ export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
             {/* <a href={ROUTES.CONTACT} className="btn btn-outline">
               Careers
             </a> */}
-            <a href="#courses" className="btn btn-dark">
-              {t('header.joinCta')}
-            </a>
+            <BranchSwitcher />
+            <LanguageSwitcher />
           </div>
-          <LanguageSwitcher />
+          <a href="#courses" className="btn btn-dark">
+            {t('header.joinCta')}
+          </a>
         </div>
       </div>
     </header>

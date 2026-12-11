@@ -298,6 +298,12 @@ h3.sec {
   overflow: hidden;
 }
 
+.branch-switcher .lang-menu {
+  left: 0;
+  right: auto;
+  min-width: 148px;
+}
+
 .lang-option {
   display: block;
   width: 100%;
@@ -3173,6 +3179,7 @@ h3.sec {
 
   .nav-actions-wrapper {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     width: auto;
     gap: 10px;
@@ -3181,7 +3188,7 @@ h3.sec {
   .nav-group {
     justify-content: center;
     width: auto;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
   }
 
   .landing-shell {
