@@ -6,6 +6,8 @@ import { SITE_CONFIG } from '@/config/site.config';
 import { ROUTES } from '@/lib/routes';
 import { BranchSwitcher } from '@/ui/BranchSwitcher';
 import { LanguageSwitcher } from '@/ui/LanguageSwitcher';
+import Image from 'next/image';
+import assets from '@/json/assets';
 
 interface SiteHeaderProps {
   variant?: 'landing' | 'subpage';
@@ -19,8 +21,8 @@ export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
       <header className="cd-header">
         <div className="container">
           <Link href={ROUTES.HOME} className="cd-brand">
-            <img
-              src="/epoxy-master-logo.webp"
+            <Image
+              src={assets.logo}
               alt="Epoxy Master Academy Logo"
               className="site-logo"
             />

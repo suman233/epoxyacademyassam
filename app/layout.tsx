@@ -7,6 +7,14 @@ import { Providers } from './providers';
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.name} – Training`,
   description: SITE_CONFIG.tagline,
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32 48x48' },
+      { url: '/icon.png', type: 'image/png', sizes: '180x180' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/icon.png',
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
