@@ -26,7 +26,7 @@ export function TraditionSection({
     id,
     eyebrow,
     eyebrowKey,
-    heading = 'Tradition Gallery',
+    heading,
     headingKey,
     placeholderLabel = 'Photo',
     count = TRADITION_IMAGES.length,

@@ -62,6 +62,7 @@ export default function HomePage() {
 
             <TraditionSection
               heading="Tradition Gallery"
+              headingKey="landing.traditionHeading"
               placeholderLabel="Photo"
               count={3}
             />
