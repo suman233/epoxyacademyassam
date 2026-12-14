@@ -7,6 +7,7 @@ import { I18nextProvider } from 'react-i18next';
 import i18n, { isSupportedLanguage, LANGUAGE_STORAGE_KEY } from '@/lib/i18n';
 import { academyTheme } from '@/mui-theme/theme';
 import { appEvents, EVENTS, ToastPayload } from '@/services/eventEmitter';
+import { FloatingSocialBar } from '@/ui/FloatingSocialBar';
 import { LoaderOverlay } from '@/ui/LoaderOverlay';
 import { ScrollToTopButton } from '@/ui/ScrollToTopButton';
 
@@ -52,6 +53,7 @@ export function Providers({ children }: { children: ReactNode }) {
           <CssBaseline />
           <LoaderOverlay />
           {children}
+          <FloatingSocialBar />
           <ScrollToTopButton />
           <Snackbar
             open={toast.open}

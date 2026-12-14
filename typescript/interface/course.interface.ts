@@ -2,6 +2,8 @@ export interface StatItem {
   value: string;
   label: string;
   description: string;
+  starDescription?: string;
+  shortDescription?: string;
 }
 
 export interface WhyCourseItem {

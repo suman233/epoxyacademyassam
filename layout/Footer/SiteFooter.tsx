@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-import { FOOTER_LINKS } from '@/json/academyData';
+import { FOOTER_LINKS, SOCIAL_LINKS } from '@/json/academyData';
 
 const FOOTER_LINK_KEYS: Record<string, string> = {
   'Students Login': 'footer.links.studentsLogin',
@@ -14,39 +14,6 @@ const FOOTER_LINK_KEYS: Record<string, string> = {
   Coverage: 'footer.links.coverage',
   Careers: 'footer.links.careers',
 };
-
-const SOCIAL_LINKS = [
-  {
-    name: 'Facebook',
-    iconClass: 'fab fa-facebook-f',
-    className: 'social-facebook',
-    url: 'https://www.facebook.com/share/1A6VBdAufn/',
-  },
-  {
-    name: 'Instagram',
-    iconClass: 'fab fa-instagram',
-    className: 'social-instagram',
-    url: 'https://www.instagram.com/epoxy_master_pvt_ltd?knvt=NDhramtxZzk2YThu',
-  },
-  {
-    name: 'YouTube',
-    iconClass: 'fab fa-youtube',
-    className: 'social-youtube',
-    url: 'https://youtube.com/@epoxymasterkolkata6079?si=d2ZI1-VD3S91Rugy',
-  },
-  {
-    name: 'Pinterest',
-    iconClass: 'fab fa-pinterest-p',
-    className: 'social-pinterest',
-    url: 'https://pin.it/qKlPtPAcC',
-  },
-  {
-    name: 'WhatsApp',
-    iconClass: 'fab fa-whatsapp',
-    className: 'social-whatsapp',
-    url: 'https://wa.me/919083189505',
-  },
-] as const;
 
 export function SiteFooter() {
   const { t } = useTranslation();

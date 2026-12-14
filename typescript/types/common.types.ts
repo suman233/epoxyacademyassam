@@ -19,3 +19,10 @@ export interface ApiEnvelope<T> {
   message?: string;
   timestamp: string;
 }
+
+export interface SocialLinkItem {
+  name: string;
+  iconClass: string;
+  className: string;
+  url: string;
+}

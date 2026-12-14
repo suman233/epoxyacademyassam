@@ -26,7 +26,29 @@ export function parseDateOfBirth(value: string): { day: string; month: string; y
   return { day: day || '', month: month || '', year: year || '' };
 }
 
-export function toYoutubeEmbedUrl(url: string | null | undefined): string | null {
+function parseYoutubeTimeParam(value: string | null): number {
+  if (!value) return 0;
+  const trimmed = value.trim().toLowerCase();
+  if (/^\d+$/.test(trimmed)) return Number(trimmed);
+  const match = trimmed.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);
+  if (!match) return 0;
+  const hours = Number(match[1] || 0);
+  const minutes = Number(match[2] || 0);
+  const seconds = Number(match[3] || 0);
+  return hours * 3600 + minutes * 60 + seconds;
+}
+
+export interface YoutubeEmbedOptions {
+  autoplay?: boolean;
+  mute?: boolean;
+  playsinline?: boolean;
+  rel?: 0 | 1;
+}
+
+export function toYoutubeEmbedUrl(
+  url: string | null | undefined,
+  options?: YoutubeEmbedOptions,
+): string | null {
   if (!url) return null;
   const trimmed = url.trim();
   if (!trimmed) return null;
@@ -36,13 +58,27 @@ export function toYoutubeEmbedUrl(url: string | null | undefined): string | null
     if (parsed.hostname.includes('youtu.be')) {
       videoId = parsed.pathname.replace(/^\/+/, '').split('/')[0] || '';
     } else if (parsed.pathname.includes('/embed/')) {
-      return trimmed;
+      videoId = parsed.pathname.split('/embed/')[1]?.split('/')[0] || '';
     } else if (parsed.pathname.includes('/shorts/')) {
       videoId = parsed.pathname.split('/shorts/')[1]?.split('/')[0] || '';
     } else {
       videoId = parsed.searchParams.get('v') || '';
     }
-    return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+    if (!videoId) return null;
+
+    const embedUrl = new URL(`https://www.youtube.com/embed/${videoId}`);
+    const startSeconds =
+      parseYoutubeTimeParam(parsed.searchParams.get('start')) ||
+      parseYoutubeTimeParam(parsed.searchParams.get('t'));
+    if (startSeconds > 0) {
+      embedUrl.searchParams.set('start', String(startSeconds));
+    }
+    if (options?.autoplay) embedUrl.searchParams.set('autoplay', '1');
+    if (options?.mute) embedUrl.searchParams.set('mute', '1');
+    if (options?.playsinline) embedUrl.searchParams.set('playsinline', '1');
+    if (typeof options?.rel === 'number') embedUrl.searchParams.set('rel', String(options.rel));
+
+    return embedUrl.toString();
   } catch {
     return null;
   }

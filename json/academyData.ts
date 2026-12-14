@@ -8,7 +8,31 @@ import {
   StatItem,
   WhyCourseItem,
 } from '@/typescript/interface/course.interface';
-import { ReadinessOption, ServiceOption } from '@/typescript/types/common.types';
+import { HeroSlide } from '@/typescript/interface/hero.interface';
+import { ReadinessOption, ServiceOption, SocialLinkItem } from '@/typescript/types/common.types';
+import assets from './assets';
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'assam-banner',
+    type: 'image',
+    src: assets.mainBanner,
+    mobileSrc: assets.heroMobile,
+    alt: 'Epoxy Masterclass',
+  },
+  {
+    id: 'banner-video-1',
+    type: 'video',
+    src: assets.heroVideo1,
+    alt: 'Epoxy Master Academy Banner Video',
+  },
+  {
+    id: 'banner-youtube-1',
+    type: 'youtube',
+    src: 'https://www.youtube.com/watch?v=0G2zo8o17rs&t=329s',
+    alt: 'Epoxy Master Academy Featured Video',
+  },
+];
 
 export const BRANCHES_FALLBACK: BranchItem[] = [
   {
@@ -37,41 +61,49 @@ export const LANDING_STATS: StatItem[] = [
     value: '250+',
     label: 'TOTAL VIDEOS',
     description: 'In-depth, step-by-step instructions on various epoxy floors.',
+    starDescription: '',
   },
   {
     value: '3000+',
     label: 'SQ. FT. COATED',
     description: 'Get hands-on experience with real-world coating projects.',
+    starDescription: '',
   },
   {
     value: '15+',
     label: 'SYSTEMS COVERED',
     description: 'Gain understanding of different coating systems.',
+    starDescription: '',
   },
   {
     value: 'comments',
     label: 'ACTIVE COMMUNITY',
     description: 'Get access to community support and discussions.',
+    starDescription: '',
   },
   {
     value: '3,547+',
     label: 'PEOPLE TRAINED',
     description: 'Learn alongside thousands of successful students.',
+    starDescription: '*Includes paid and complimentary students.',
   },
   {
     value: '2026',
     label: 'UPDATES',
     description: 'Regular updates with the latest coating techniques.',
+    starDescription: '',
   },
   {
     value: '₹3,578',
     label: 'AVG. EARNED PER JOB',
     description: 'Unlock financial success through training.',
+    starDescription: '',
   },
   {
     value: 'Up to 40%',
     label: 'DISCOUNT',
     description: 'Exclusive discounts on Epoxy products.',
+    starDescription: '',
   },
 ];
 
@@ -248,4 +280,37 @@ export const FOOTER_LINKS: Array<{ label: string; href: string }> = [
   { label: 'Refund Policy', href: 'https://epoxymasteracademy.com/form/terms' },
   { label: 'Coverage', href: 'https://epoxymasteracademy.com/coverage' },
   { label: 'Careers', href: 'https://epoxymasteracademy.com/career' },
+];
+
+export const SOCIAL_LINKS: SocialLinkItem[] = [
+  {
+    name: 'Facebook',
+    iconClass: 'fab fa-facebook-f',
+    className: 'social-facebook',
+    url: 'https://www.facebook.com/share/1A6VBdAufn/',
+  },
+  {
+    name: 'Instagram',
+    iconClass: 'fab fa-instagram',
+    className: 'social-instagram',
+    url: 'https://www.instagram.com/epoxy_master_pvt_ltd?knvt=NDhramtxZzk2YThu',
+  },
+  {
+    name: 'YouTube',
+    iconClass: 'fab fa-youtube',
+    className: 'social-youtube',
+    url: 'https://youtube.com/@epoxymasterkolkata6079?si=d2ZI1-VD3S91Rugy',
+  },
+  {
+    name: 'Pinterest',
+    iconClass: 'fab fa-pinterest-p',
+    className: 'social-pinterest',
+    url: 'https://pin.it/qKlPtPAcC',
+  },
+  {
+    name: 'WhatsApp',
+    iconClass: 'fab fa-whatsapp',
+    className: 'social-whatsapp',
+    url: 'https://wa.me/919083189505',
+  },
 ];

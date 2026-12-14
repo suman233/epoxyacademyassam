@@ -88,19 +88,23 @@ export function StatsSection() {
             </button>
 
             <div className="stats-grid" ref={gridRef}>
-              {stats.map((stat) => (
-                <div key={stat.label} className="card stat stat-card">
-                  <h3>
-                    {stat.value === 'comments' || stat.value === '💬' ? (
-                      <i className="fas fa-comments" aria-hidden="true" />
-                    ) : (
-                      stat.value
-                    )}
-                  </h3>
-                  <h4>{stat.label}</h4>
-                  <p>{stat.description}</p>
-                </div>
-              ))}
+              {stats.map((stat) => {
+                const starNote = (stat.starDescription ?? stat.shortDescription)?.trim();
+                return (
+                  <div key={stat.label} className="card stat stat-card">
+                    <h3>
+                      {stat.value === 'comments' || stat.value === '💬' ? (
+                        <i className="fas fa-comments" aria-hidden="true" />
+                      ) : (
+                        stat.value
+                      )}
+                    </h3>
+                    <h4>{stat.label}</h4>
+                    <p>{stat.description}</p>
+                    {starNote ? <p className="stat-star-desc">{starNote}</p> : null}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
