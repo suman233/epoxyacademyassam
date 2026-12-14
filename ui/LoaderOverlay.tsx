@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 // import loaderAnimation from '@/json/assets/epoxy-master-loader-full.json';
-import loaderAnimation from '@/json/assets/epoxy-master-loader-copperplate.json';
+import loaderAnimation from '@/json/assets/epoxy-master-loader.json';
 
 const LOADER_DURATION_MS = 3000;
 const FADE_DURATION_MS = 400;
@@ -92,7 +92,7 @@ export function LoaderOverlay() {
           fontWeight: 600,
         }}
       >
-        Epoxy Master Academy
+        Epoxy Master Academy Assam
       </p>
     </div>
   );
