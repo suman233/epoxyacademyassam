@@ -16,7 +16,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'assam-banner',
     type: 'image',
-    src: assets.mainBanner,
+    src: assets.heroDesktop,
     mobileSrc: assets.heroMobile,
     alt: 'Epoxy Masterclass',
   },
