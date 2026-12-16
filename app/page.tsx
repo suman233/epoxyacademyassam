@@ -4,6 +4,7 @@ import { FaqSection } from '@/components/HomeOther/FaqSection';
 import { FeaturedCourseSection } from '@/components/HomeOther/FeaturedCourseSection';
 import { HeroSection } from '@/components/HomeOther/HeroSection';
 import { MediaGridSection } from '@/components/HomeOther/MediaGridSection';
+import { ProjectsSection } from '@/components/HomeOther/ProjectsSection';
 // import { ServiceRequestModal } from '@/components/HomeOther/ServiceRequestModal';
 import { ShopBannerSection } from '@/components/HomeOther/ShopBannerSection';
 import { SpecialitiesSection } from '@/components/HomeOther/SpecialitiesSection';
@@ -36,6 +37,7 @@ export default function HomePage() {
             <FeaturedCourseSection />
             <BenefitsSection />
             <WhyCourseSection />
+            <ProjectsSection />
 
             <MediaGridSection
               variant="master"

@@ -73,139 +73,141 @@ export function HeroSection({ slides = HERO_SLIDES }: HeroSectionProps) {
 
   return (
     <section className="hero">
-      <div className="hero-bg" aria-live="polite">
-        <Swiper
-          className="hero-swiper"
-          modules={[Autoplay]}
-          loop={slideCount > 1}
-          speed={550}
-          slidesPerView={1}
-          simulateTouch
-          grabCursor={slideCount > 1}
-          allowTouchMove={slideCount > 1}
-          autoplay={
-            slideCount > 1
-              ? {
-                  delay: 6000,
-                  disableOnInteraction: false,
-                  pauseOnMouseEnter: true,
-                }
-              : false
-          }
-          onSwiper={(swiper) => {
-            swiperRef.current = swiper;
-          }}
-          onSlideChange={handleSlideChange}
-        >
-          {slides.map((slide, idx) => {
-            const isActive = idx === safeIndex;
-            const type = resolveSlideType(slide);
-
-            if (type === 'youtube') {
-              const embedUrl = toYoutubeEmbedUrl(slide.src, {
-                autoplay: true,
-                mute: true,
-                playsinline: true,
-                rel: 0,
-              });
-              return (
-                <SwiperSlide key={slide.id} data-swiper-autoplay="15000">
-                  <div className="hero-slide hero-slide--youtube">
-                    {isActive && embedUrl && (
-                      <iframe
-                        src={embedUrl}
-                        title={slide.alt || `Hero Video ${idx + 1}`}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowFullScreen
-                      />
-                    )}
-                  </div>
-                </SwiperSlide>
-              );
+      <div className="hero-stage">
+        <div className="hero-bg" aria-live="polite">
+          <Swiper
+            className="hero-swiper"
+            modules={[Autoplay]}
+            loop={slideCount > 1}
+            speed={550}
+            slidesPerView={1}
+            simulateTouch
+            grabCursor={slideCount > 1}
+            allowTouchMove={slideCount > 1}
+            autoplay={
+              slideCount > 1
+                ? {
+                    delay: 6000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true,
+                  }
+                : false
             }
-
-            if (type === 'video') {
-              return (
-                <SwiperSlide key={slide.id}>
-                  <div className="hero-slide hero-slide--video">
-                    <video
-                      ref={(el) => {
-                        videoRefs.current[idx] = el;
-                      }}
-                      src={slide.src}
-                      autoPlay={isActive}
-                      muted
-                      loop={slideCount === 1}
-                      playsInline
-                      preload="metadata"
-                      onEnded={slideCount > 1 ? handleVideoEnded : undefined}
-                    />
-                  </div>
-                </SwiperSlide>
-              );
-            }
-
-            return (
-              <SwiperSlide key={slide.id} data-swiper-autoplay="6000">
-                <div className="hero-slide hero-slide--image">
-                  <picture>
-                    {slide.mobileSrc && (
-                      <source media="(max-width: 768px)" srcSet={slide.mobileSrc} />
-                    )}
-                    <img
-                      src={slide.src}
-                      alt={slide.alt || 'Epoxy Masterclass'}
-                      draggable={false}
-                    />
-                  </picture>
-                </div>
-              </SwiperSlide>
-            );
-          })}
-        </Swiper>
-      </div>
-
-      {slideCount > 1 && (
-        <>
-          <button
-            type="button"
-            className="hero-arrow left"
-            aria-label="Previous slide"
-            onClick={() => swiperRef.current?.slidePrev()}
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+            }}
+            onSlideChange={handleSlideChange}
           >
-            &#10094;
-          </button>
-          <button
-            type="button"
-            className="hero-arrow right"
-            aria-label="Next slide"
-            onClick={() => swiperRef.current?.slideNext()}
-          >
-            &#10095;
-          </button>
-        </>
-      )}
-
-      {slideCount > 1 && (
-        <div className="hero-copy">
-          <div className="hero-dots" role="tablist" aria-label="Hero slides">
             {slides.map((slide, idx) => {
               const isActive = idx === safeIndex;
+              const type = resolveSlideType(slide);
+
+              if (type === 'youtube') {
+                const embedUrl = toYoutubeEmbedUrl(slide.src, {
+                  autoplay: true,
+                  mute: true,
+                  playsinline: true,
+                  rel: 0,
+                });
+                return (
+                  <SwiperSlide key={slide.id} data-swiper-autoplay="15000">
+                    <div className="hero-slide hero-slide--youtube">
+                      {isActive && embedUrl && (
+                        <iframe
+                          src={embedUrl}
+                          title={slide.alt || `Hero Video ${idx + 1}`}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowFullScreen
+                        />
+                      )}
+                    </div>
+                  </SwiperSlide>
+                );
+              }
+
+              if (type === 'video') {
+                return (
+                  <SwiperSlide key={slide.id}>
+                    <div className="hero-slide hero-slide--video">
+                      <video
+                        ref={(el) => {
+                          videoRefs.current[idx] = el;
+                        }}
+                        src={slide.src}
+                        autoPlay={isActive}
+                        muted
+                        loop={slideCount === 1}
+                        playsInline
+                        preload="metadata"
+                        onEnded={slideCount > 1 ? handleVideoEnded : undefined}
+                      />
+                    </div>
+                  </SwiperSlide>
+                );
+              }
+
               return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Slide ${idx + 1}: ${slide.alt || slide.id}`}
-                  className={`hero-dot${isActive ? ' is-active' : ''}`}
-                  onClick={() => swiperRef.current?.slideToLoop(idx)}
-                />
+                <SwiperSlide key={slide.id} data-swiper-autoplay="6000">
+                  <div className="hero-slide hero-slide--image">
+                    <picture>
+                      {slide.mobileSrc && (
+                        <source media="(max-width: 768px)" srcSet={slide.mobileSrc} />
+                      )}
+                      <img
+                        src={slide.src}
+                        alt={slide.alt || 'Epoxy Masterclass'}
+                        draggable={false}
+                      />
+                    </picture>
+                  </div>
+                </SwiperSlide>
               );
             })}
-          </div>
+          </Swiper>
         </div>
-      )}
+
+        {slideCount > 1 && (
+          <>
+            <button
+              type="button"
+              className="hero-arrow left"
+              aria-label="Previous slide"
+              onClick={() => swiperRef.current?.slidePrev()}
+            >
+              &#10094;
+            </button>
+            <button
+              type="button"
+              className="hero-arrow right"
+              aria-label="Next slide"
+              onClick={() => swiperRef.current?.slideNext()}
+            >
+              &#10095;
+            </button>
+          </>
+        )}
+
+        {slideCount > 1 && (
+          <div className="hero-copy">
+            <div className="hero-dots" role="tablist" aria-label="Hero slides">
+              {slides.map((slide, idx) => {
+                const isActive = idx === safeIndex;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Slide ${idx + 1}: ${slide.alt || slide.id}`}
+                    className={`hero-dot${isActive ? ' is-active' : ''}`}
+                    onClick={() => swiperRef.current?.slideToLoop(idx)}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
 
       <div className="strip">
         <div className="strip-track">

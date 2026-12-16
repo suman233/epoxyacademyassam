@@ -86,6 +86,19 @@
     "traditionHeading": "Tradition Gallery",
     "successHeading": "Student Success Stories"
   },
+  "projects": {
+    "eyebrow": "OUR WORKS",
+    "heading": "Explore Our Latest Projects",
+    "detailEyebrow": "SHOWCASING SMILES AND SUCCESSFUL SPACES",
+    "detailHeading": "Real results. Real smiles. Real transformations.",
+    "backToProjects": "Back to Projects",
+    "locationLabel": "Location",
+    "areaLabel": "Area Coated",
+    "systemLabel": "System Used",
+    "durationLabel": "Duration",
+    "highlightsTitle": "Project Highlights",
+    "enrollCta": "Enroll in Masterclass"
+  },
   "featuredCourse": {
     "badge": "MOST POPULAR",
     "title": "4 Days Epoxy Masterclass",

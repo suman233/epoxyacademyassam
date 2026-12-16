@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 // import loaderAnimation from '@/json/assets/epoxy-master-loader-full.json';
 import loaderAnimation from '@/json/assets/epoxy-master-loader.json';
 
@@ -8,20 +9,27 @@ const LOADER_DURATION_MS = 3000;
 const FADE_DURATION_MS = 400;
 
 export function LoaderOverlay() {
+  const pathname = usePathname();
+  const isProjectDetailRoute = pathname?.startsWith('/projects/') ?? false;
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(!isProjectDetailRoute);
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
+    if (isProjectDetailRoute) {
+      setVisible(false);
+      return;
+    }
     if (!visible) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = previousOverflow;
     };
-  }, [visible]);
+  }, [visible, isProjectDetailRoute]);
 
   useEffect(() => {
+    if (isProjectDetailRoute) return;
     let cancelled = false;
     let animationInstance: { destroy: () => void } | null = null;
 
@@ -52,9 +60,9 @@ export function LoaderOverlay() {
       clearTimeout(fadeTimer);
       clearTimeout(removeTimer);
     };
-  }, []);
+  }, [isProjectDetailRoute]);
 
-  if (!visible) return null;
+  if (!visible || isProjectDetailRoute) return null;
 
   return (
     <div

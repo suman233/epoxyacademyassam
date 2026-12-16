@@ -4,7 +4,12 @@ export const ROUTES = {
   ENROLL: '/enroll',
   TERMS: '/terms',
   CONTACT: '/#contact',
+  PROJECTS: '/#projects',
 } as const;
+
+export function buildProjectUrl(slug: string) {
+  return `/projects/${encodeURIComponent(slug)}`;
+}
 
 export function buildEnrollUrl(params?: { course?: string; fee?: number; duration?: string }) {
   if (!params?.course) return ROUTES.ENROLL;

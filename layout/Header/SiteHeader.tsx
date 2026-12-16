@@ -24,7 +24,10 @@ export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
             <Image
               src={assets.logo}
               alt="Epoxy Master Academy Logo"
+              width={120}
+              height={60}
               className="site-logo"
+              priority
             />
             <div>
               <h1>{SITE_CONFIG.name}</h1>
@@ -46,10 +49,13 @@ export function SiteHeader({ variant = 'landing' }: SiteHeaderProps) {
     <header className="landing-header">
       <div className="wrap header-wrap">
         <Link href={ROUTES.HOME} className="logo-group">
-          <img
-            src="/epoxy-master-logo.webp"
+          <Image
+            src={assets.logo}
             alt="Epoxy Master Academy Logo"
+            width={120}
+            height={60}
             className="site-logo"
+            priority
           />
           <div className="logo-text">
             <span className="title">{SITE_CONFIG.name}</span>

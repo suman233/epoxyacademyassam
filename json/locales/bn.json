@@ -86,6 +86,19 @@
     "traditionHeading": "ঐতিহ্য গ্যালারি",
     "successHeading": "শিক্ষার্থীদের সাফল্যের গল্প"
   },
+  "projects": {
+    "eyebrow": "আমাদের কাজ",
+    "heading": "আমাদের সাম্প্রতিক প্রজেক্টগুলো দেখুন",
+    "detailEyebrow": "হাসি ও সফল স্পেসের প্রদর্শনী",
+    "detailHeading": "বাস্তব ফলাফল। বাস্তব হাসি। বাস্তব রূপান্তর।",
+    "backToProjects": "প্রজেক্টে ফিরে যান",
+    "locationLabel": "অবস্থান",
+    "areaLabel": "কোটিং এলাকা",
+    "systemLabel": "ব্যবহৃত সিস্টেম",
+    "durationLabel": "সময়কাল",
+    "highlightsTitle": "প্রজেক্টের মূল বৈশিষ্ট্য",
+    "enrollCta": "মাস্টারক্লাসে ভর্তি হন"
+  },
   "featuredCourse": {
     "badge": "সবচেয়ে জনপ্রিয়",
     "title": "4 দিনের ইপক্সি মাস্টারক্লাস",

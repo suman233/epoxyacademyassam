@@ -1,17 +1,126 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LANDING_STATS } from '@/json/academyData';
 import { StatItem } from '@/typescript/interface/course.interface';
 
+interface ParsedStatNumber {
+  prefix: string;
+  target: number;
+  suffix: string;
+  useCommas: boolean;
+}
+
+function parseStatNumber(raw: string): ParsedStatNumber | null {
+  const match = raw.match(/^(.*?)(\d[\d,]*)(.*)$/);
+  if (!match) return null;
+  const [, prefix, numPart, suffix] = match;
+  const target = Number(numPart.replace(/,/g, ''));
+  if (!Number.isFinite(target)) return null;
+  return {
+    prefix,
+    target,
+    suffix,
+    useCommas: numPart.includes(','),
+  };
+}
+
+function formatStatNumber(current: number, parsed: ParsedStatNumber): string {
+  const rounded = Math.round(current);
+  const formatted = parsed.useCommas ? rounded.toLocaleString('en-US') : String(rounded);
+  return `${parsed.prefix}${formatted}${parsed.suffix}`;
+}
+
+function AnimatedStatValue({
+  value,
+  shouldAnimate,
+}: {
+  value: string;
+  shouldAnimate: boolean;
+}) {
+  const parsed = useMemo(() => parseStatNumber(value), [value]);
+  const [displayValue, setDisplayValue] = useState<string>(value);
+
+  useEffect(() => {
+    if (!parsed) {
+      setDisplayValue(value);
+      return;
+    }
+
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setDisplayValue(value);
+      return;
+    }
+
+    if (!shouldAnimate) {
+      setDisplayValue(formatStatNumber(0, parsed));
+      return;
+    }
+
+    let rafId = 0;
+    const duration = 1800;
+    const startTime = performance.now();
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayValue(formatStatNumber(parsed.target * eased, parsed));
+
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        setDisplayValue(value);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [parsed, value, shouldAnimate]);
+
+  return <>{displayValue}</>;
+}
+
 export function StatsSection() {
   const { t } = useTranslation();
+  const sectionRef = useRef<HTMLElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const pausedUntilRef = useRef<number>(0);
+  const [inView, setInView] = useState(false);
+  const [loaderDone, setLoaderDone] = useState(false);
 
   const rawStats = t('stats.items', { returnObjects: true });
   const stats = Array.isArray(rawStats) ? (rawStats as StatItem[]) : LANDING_STATS;
+
+  useEffect(() => {
+    const checkLoader = () => {
+      setLoaderDone(document.body.style.overflow !== 'hidden');
+    };
+    checkLoader();
+
+    const observer = new MutationObserver(checkLoader);
+    observer.observe(document.body, { attributes: true, attributeFilter: ['style'] });
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   const scrollByCard = (direction: -1 | 1) => {
     const grid = gridRef.current;
@@ -51,8 +160,10 @@ export function StatsSection() {
     };
   }, []);
 
+  const shouldAnimate = inView && loaderDone;
+
   return (
-    <section className="stats-section">
+    <section ref={sectionRef} className="stats-section">
       <div className="wrap">
         <div className="dark-stats-shell">
           <div className="stats-header">
@@ -96,7 +207,7 @@ export function StatsSection() {
                       {stat.value === 'comments' || stat.value === '💬' ? (
                         <i className="fas fa-comments" aria-hidden="true" />
                       ) : (
-                        stat.value
+                        <AnimatedStatValue value={stat.value} shouldAnimate={shouldAnimate} />
                       )}
                     </h3>
                     <h4>{stat.label}</h4>

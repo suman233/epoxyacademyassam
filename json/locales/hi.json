@@ -86,6 +86,19 @@
     "traditionHeading": "परंपरा गैलरी",
     "successHeading": "छात्रों की सफलता की कहानियाँ"
   },
+  "projects": {
+    "eyebrow": "हमारे कार्य",
+    "heading": "हमारी नवीनतम परियोजनाएँ देखें",
+    "detailEyebrow": "मुस्कान और सफल स्थानों की झलक",
+    "detailHeading": "असली परिणाम। असली मुस्कान। असली बदलाव।",
+    "backToProjects": "परियोजनाओं पर वापस जाएं",
+    "locationLabel": "स्थान",
+    "areaLabel": "कोटिंग क्षेत्र",
+    "systemLabel": "प्रयुक्त सिस्टम",
+    "durationLabel": "अवधि",
+    "highlightsTitle": "परियोजना की मुख्य बातें",
+    "enrollCta": "मास्टरक्लास में नामांकन करें"
+  },
   "featuredCourse": {
     "badge": "सबसे लोकप्रिय",
     "title": "4 दिवसीय एपॉक्सी मास्टरक्लास",
